@@ -1,0 +1,961 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/1/2026 8:51:31 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC-MAYASR"
+  DTS:CreatorName="PC-MAYASR\User"
+  DTS:DTSID="{F9FAEAA7-2032-418A-9E4D-1782F2D96EF5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="02_Staging_Nettoyage_CSV"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{030EE5CA-EBE3-4478-A921-539AF325907B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CSV_CONNEXION]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{14613FAE-93F1-467C-937C-57097FD42257}"
+      DTS:ObjectName="CSV_CONNEXION">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\User\Desktop\Projet_BI04\03_Sources_CSV\releves_prestataire_liaisons.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ref_Releve_Externe"
+              DTS:DTSID="{90CC3944-722F-4A59-A598-C566E1933B8F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Code_Liaison"
+              DTS:DTSID="{C20B0789-1E12-42E9-8D00-BCDFF0FF96D0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Releve"
+              DTS:DTSID="{FBAE9764-8DD8-4C98-ABB6-ADB3BD4EF815}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Prestataire"
+              DTS:DTSID="{DD4171BF-14A3-4F45-9085-C3160A620017}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Capacite_Mbps"
+              DTS:DTSID="{91B8CFA5-1606-4C9C-A3A8-A6FE1ADA1693}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Occupation_Pct"
+              DTS:DTSID="{E10B5292-7C6C-4460-A3A0-0E38FEC969CE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Perte_Pct"
+              DTS:DTSID="{DF126983-5FB7-4D7D-814A-29A0A9C0C94B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Statut_Releve"
+              DTS:DTSID="{84262CBC-6B19-4508-AB48-8112AC382851}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_ODS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6732FB7E-6578-4971-80AE-523D94297A42}"
+      DTS:ObjectName="localhost.WAN_ODS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_ODS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-02_Staging_Nettoyage_CSV-{6732FB7E-6578-4971-80AE-523D94297A42}localhost.WAN_ODS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\chargement_ods"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{E280BCF0-E09C-425E-AA3F-B6DEDDB81631}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="chargement_ods"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6732FB7E-6578-4971-80AE-523D94297A42}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Charger_Releves_Prestataire;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\stagingAERA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{2C261824-8DF9-4E1C-9BF7-3CAC356B74BA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="stagingAERA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\stagingAERA\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\stagingAERA\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\stagingAERA\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[NomFichier]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="32"
+                      lineageId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[NomFichier]"
+                      name="NomFichier"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"releves_prestataire_liaisons.csv"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"releves_prestataire_liaisons.csv"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\stagingAERA\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\stagingAERA\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[stg_Releves_Prestataire]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\stagingAERA\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Code_Liaison]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Code_Liaison"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Liaison]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Code_Liaison]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Date_Releve]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Date_Releve"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Releve]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Date_Releve]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Prestataire]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Prestataire"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Prestataire]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Prestataire]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Capacite_Mbps]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Capacite_Mbps"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Mbps]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Capacite_Mbps]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Occupation_Pct]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Occupation_Pct"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Occupation_Pct]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Occupation_Pct]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Perte_Pct]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Perte_Pct"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Perte_Pct]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Perte_Pct]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Statut_Releve]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Statut_Releve"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Releve]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Statut_Releve]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomFichier]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="NomFichier"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomFichier]"
+                      lineageId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[NomFichier]" />
+                    <inputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ref_Releve_Externe]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ref_Releve_Externe"
+                      externalMetadataColumnId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Releve_Externe]"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Ref_Releve_Externe]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDLigne]"
+                      dataType="i4"
+                      name="IDLigne" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Releve_Externe]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Releve_Externe" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Liaison]"
+                      dataType="wstr"
+                      length="50"
+                      name="Code_Liaison" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Releve]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Prestataire]"
+                      dataType="wstr"
+                      length="100"
+                      name="Prestataire" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Mbps]"
+                      dataType="wstr"
+                      length="50"
+                      name="Capacite_Mbps" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Occupation_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Occupation_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Perte_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Perte_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Releve]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomFichier]"
+                      dataType="wstr"
+                      length="260"
+                      name="NomFichier" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
+                      dataType="dbTimeStamp2"
+                      name="DateChargement"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\stagingAERA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\stagingAERA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\stagingAERA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\stagingAERA\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\stagingAERA\FICHIER_CSV"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="FICHIER_CSV"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\stagingAERA\FICHIER_CSV.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CSV_CONNEXION]"
+                  connectionManagerRefId="Package.ConnectionManagers[CSV_CONNEXION]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Ref_Releve_Externe]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Releve_Externe]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Ref_Releve_Externe]"
+                      name="Ref_Releve_Externe"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Code_Liaison]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Code_Liaison]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Code_Liaison]"
+                      name="Code_Liaison"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Date_Releve]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Releve]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Date_Releve]"
+                      name="Date_Releve"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Prestataire]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Prestataire]"
+                      length="100"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Prestataire]"
+                      name="Prestataire"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Capacite_Mbps]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Capacite_Mbps]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Capacite_Mbps]"
+                      name="Capacite_Mbps"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Occupation_Pct]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Occupation_Pct]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Occupation_Pct]"
+                      name="Occupation_Pct"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Perte_Pct]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Perte_Pct]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Perte_Pct]"
+                      name="Perte_Pct"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Statut_Releve]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Statut_Releve]"
+                      length="50"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].Columns[Statut_Releve]"
+                      name="Statut_Releve"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Releve_Externe]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Releve_Externe" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Code_Liaison]"
+                      dataType="wstr"
+                      length="50"
+                      name="Code_Liaison" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Releve]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Prestataire]"
+                      dataType="wstr"
+                      length="100"
+                      name="Prestataire" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Capacite_Mbps]"
+                      dataType="wstr"
+                      length="50"
+                      name="Capacite_Mbps" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Occupation_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Occupation_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Perte_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Perte_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat].ExternalColumns[Statut_Releve]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Releve" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\stagingAERA.Paths[Sortie de colonne dérivée]"
+              endId="Package\stagingAERA\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\stagingAERA\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\stagingAERA.Paths[Sortie de source de fichier plat]"
+              endId="Package\stagingAERA\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source de fichier plat"
+              startId="Package\stagingAERA\FICHIER_CSV.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\vider"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{6F939F6E-6E29-4F14-B830-B255275B50F3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="vider"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6732FB7E-6578-4971-80AE-523D94297A42}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Rejet;&#xA;DELETE FROM dbo.ods_Quarantaine_Releves;&#xA;DELETE FROM dbo.ods_RelevePrestataire;&#xA;TRUNCATE TABLE dbo.stg_Releves_Prestataire;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{27062C93-D890-4F39-9531-42B6633A83B9}"
+      DTS:From="Package\vider"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\stagingAERA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{F0CBEAE5-9EF0-4DF7-A6E4-EAAFFD6FB588}"
+      DTS:From="Package\stagingAERA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\chargement_ods" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="101.6,41.6"
+          Id="Package\vider"
+          TopLeft="28.5714286322496,39.7647058474976" />
+        <NodeLayout
+          Size="137.6,41.6"
+          Id="Package\stagingAERA"
+          TopLeft="36.4285715061183,133.823529294463" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="79.3714286322496,81.3647058474976">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="25.8571428738686,52.4588234469655"
+              Start="0,0"
+              End="25.8571428738686,44.9588234469655">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.2294117234828" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.2294117234828"
+                    Point2="0,26.2294117234828"
+                    Point3="4,26.2294117234828" />
+                  <mssgle:LineSegment
+                    End="21.8571428738686,26.2294117234828" />
+                  <mssgle:CubicBezierSegment
+                    Point1="21.8571428738686,26.2294117234828"
+                    Point2="25.8571428738686,26.2294117234828"
+                    Point3="25.8571428738686,30.2294117234828" />
+                  <mssgle:LineSegment
+                    End="25.8571428738686,44.9588234469655" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\chargement_ods"
+          TopLeft="79.2857144544928,231.705882149842" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="105.228571506118,175.423529294463">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="52.4571429483745,56.2823528553788"
+              Start="0,0"
+              End="52.4571429483745,48.7823528553788">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.1411764276894" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.1411764276894"
+                    Point2="0,28.1411764276894"
+                    Point3="4,28.1411764276894" />
+                  <mssgle:LineSegment
+                    End="48.4571429483745,28.1411764276894" />
+                  <mssgle:CubicBezierSegment
+                    Point1="48.4571429483745,28.1411764276894"
+                    Point2="52.4571429483745,28.1411764276894"
+                    Point3="52.4571429483745,32.1411764276894" />
+                  <mssgle:LineSegment
+                    End="52.4571429483745,48.7823528553788" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\stagingAERA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="142.4,41.6"
+          Id="Package\stagingAERA\FICHIER_CSV"
+          TopLeft="5.00000001064369,0.764705881682641" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\stagingAERA\Colonne dérivée"
+          TopLeft="1.4210854715202E-14,94.8235293286482" />
+        <EdgeLayout
+          Id="Package\stagingAERA.Paths[Sortie de source de fichier plat]"
+          TopLeft="76.7000000053219,42.3647058816826">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.4588234469656"
+              Start="0,0"
+              End="0,44.9588234469656">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.9588234469656" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\stagingAERA\Destination OLE DB"
+          TopLeft="25.7142857690247,224.823529214698" />
+        <EdgeLayout
+          Id="Package\stagingAERA.Paths[Sortie de colonne dérivée]"
+          TopLeft="77.2,136.423529328648">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="33.7142857690247,88.39999988605"
+              Start="0,0"
+              End="33.7142857690247,80.89999988605">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.199999943025" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.199999943025"
+                    Point2="0,44.199999943025"
+                    Point3="4,44.199999943025" />
+                  <mssgle:LineSegment
+                    End="29.7142857690247,44.199999943025" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.7142857690247,44.199999943025"
+                    Point2="33.7142857690247,44.199999943025"
+                    Point3="33.7142857690247,48.199999943025" />
+                  <mssgle:LineSegment
+                    End="33.7142857690247,80.89999988605" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\stagingAERA\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
