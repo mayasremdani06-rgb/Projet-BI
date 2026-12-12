@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="02_Staging_Nettoyage_CSV"
   DTS:PackageType="5"
-  DTS:VersionBuild="8"
-  DTS:VersionGUID="{030EE5CA-EBE3-4478-A921-539AF325907B}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{60B9F7B5-5129-4E0B-8C9D-B0848A13065B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -751,7 +751,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{6732FB7E-6578-4971-80AE-523D94297A42}"
-          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Rejet;&#xA;DELETE FROM dbo.ods_Quarantaine_Releves;&#xA;DELETE FROM dbo.ods_RelevePrestataire;&#xA;TRUNCATE TABLE dbo.stg_Releves_Prestataire;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Rejet;&#xA;DELETE FROM dbo.ods_Quarantaine_Releves;&#xA;DELETE FROM dbo.ods_RelevePrestataire;&#xA;&#xA;TRUNCATE TABLE dbo.stg_Releves_Prestataire;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -786,13 +786,17 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="101.6,41.6"
-          Id="Package\vider"
-          TopLeft="28.5714286322496,39.7647058474976" />
+          Size="156.8,41.6"
+          Id="Package\chargement_ods"
+          TopLeft="79.2857144544928,231.705882149842" />
         <NodeLayout
           Size="137.6,41.6"
           Id="Package\stagingAERA"
           TopLeft="36.4285715061183,133.823529294463" />
+        <NodeLayout
+          Size="101.6,41.6"
+          Id="Package\vider"
+          TopLeft="28.5714286322496,39.7647058474976" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="79.3714286322496,81.3647058474976">
@@ -827,10 +831,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="156.8,41.6"
-          Id="Package\chargement_ods"
-          TopLeft="79.2857144544928,231.705882149842" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="105.228571506118,175.423529294463">
@@ -872,11 +872,15 @@
     design-time-name="Package\stagingAERA">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="142.4,41.6"
           Id="Package\stagingAERA\FICHIER_CSV"
           TopLeft="5.00000001064369,0.764705881682641" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\stagingAERA\Destination OLE DB"
+          TopLeft="25.7142857690247,224.823529214698" />
         <NodeLayout
           Size="154.4,41.6"
           Id="Package\stagingAERA\Colonne dérivée"
@@ -900,13 +904,11 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\stagingAERA\Destination OLE DB"
-          TopLeft="25.7142857690247,224.823529214698" />
         <EdgeLayout
           Id="Package\stagingAERA.Paths[Sortie de colonne dérivée]"
           TopLeft="77.2,136.423529328648">
@@ -938,7 +940,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

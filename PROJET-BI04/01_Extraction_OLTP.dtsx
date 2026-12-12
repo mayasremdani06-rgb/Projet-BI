@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="01_Extraction_OLTP"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{FD17B89A-8511-429E-B868-881D550DC06C}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{41680E3C-653E-4377-950B-D0125DBDFE6A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -3192,13 +3192,41 @@
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="124.8,41.6"
-          Id="Package\VideTable"
-          TopLeft="20.1428571261313,8.41176469850911" />
+          Size="128.8,41.6"
+          Id="Package\COMMUNE"
+          TopLeft="40.142857168706,198.823529237488" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\INT_RSX"
+          TopLeft="27.1428572006371,394.588234948246" />
+        <NodeLayout
+          Size="126.4,41.6"
+          Id="Package\R_TRAFIC"
+          TopLeft="219.285714752516,448.882352547714" />
         <NodeLayout
           Size="116.8,41.6"
           Id="Package\REGION"
           TopLeft="28,72.6470587598514" />
+        <NodeLayout
+          Size="125.6,41.6"
+          Id="Package\ROUTEUR"
+          TopLeft="165.714286067048,243.176470375082" />
+        <NodeLayout
+          Size="100.8,41.6"
+          Id="Package\SITE"
+          TopLeft="58.0000000638621,263.823529180513" />
+        <NodeLayout
+          Size="124.8,41.6"
+          Id="Package\VideTable"
+          TopLeft="20.1428571261313,8.41176469850911" />
+        <NodeLayout
+          Size="101.6,41.6"
+          Id="Package\WAN"
+          TopLeft="225.714286194772,344.117646757191" />
+        <NodeLayout
+          Size="116,41.6"
+          Id="Package\WILAYA"
+          TopLeft="44.4285714635435,130.764705767732" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="84.4714285630656,50.0117646985091">
@@ -3221,10 +3249,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="116,41.6"
-          Id="Package\WILAYA"
-          TopLeft="44.4285714635435,130.764705767732" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="28,93.4470587598514">
@@ -3259,10 +3283,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="128.8,41.6"
-          Id="Package\COMMUNE"
-          TopLeft="40.142857168706,198.823529237488" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 2]"
           TopLeft="103.485714316125,172.364705767732">
@@ -3285,10 +3305,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="100.8,41.6"
-          Id="Package\SITE"
-          TopLeft="58.0000000638621,263.823529180513" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 3]"
           TopLeft="106.471428616284,240.423529237488">
@@ -3311,14 +3327,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="101.6,41.6"
-          Id="Package\WAN"
-          TopLeft="225.714286194772,344.117646757191" />
-        <NodeLayout
-          Size="125.6,41.6"
-          Id="Package\ROUTEUR"
-          TopLeft="165.714286067048,243.176470375082" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 4]"
           TopLeft="108.400000063862,305.423529180513">
@@ -3387,10 +3395,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\INT_RSX"
-          TopLeft="27.1428572006371,394.588234948246" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 6]"
           TopLeft="225.714286194772,364.917646757191">
@@ -3425,10 +3429,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="126.4,41.6"
-          Id="Package\R_TRAFIC"
-          TopLeft="219.285714752516,448.882352547714" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 7]"
           TopLeft="147.142857200637,420.988234948246">
@@ -3466,158 +3466,6 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
-  <TaskHost
-    design-time-name="Package\REGION">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="143.2,41.6"
-          Id="Package\REGION\SOURCEOLTP"
-          TopLeft="19.2857143267685,2.29411764504792" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\REGION\Destination OLE DB"
-          TopLeft="127.142857413511,123.117646950906" />
-        <EdgeLayout
-          Id="Package\REGION.Paths[Sortie de source OLE DB]"
-          TopLeft="90.8857143267685,43.8941176450479">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="121.457143086742,79.2235293058582"
-              Start="0,0"
-              End="121.457143086742,71.7235293058582">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.6117646529291" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,35.6117646529291"
-                    Point2="0,39.6117646529291"
-                    Point3="4,39.6117646529291" />
-                  <mssgle:LineSegment
-                    End="117.457143086742,39.6117646529291" />
-                  <mssgle:CubicBezierSegment
-                    Point1="117.457143086742,39.6117646529291"
-                    Point2="121.457143086742,39.6117646529291"
-                    Point3="121.457143086742,43.6117646529291" />
-                  <mssgle:LineSegment
-                    End="121.457143086742,71.7235293058582" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\REGION\SOURCEOLTP">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\REGION\Destination OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\WILAYA">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\WILAYA\Source OLE DB"
-          TopLeft="85.9999987185002,134.999997988343" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\WILAYA\Destination OLE DB"
-          TopLeft="229.999996572733,353.999994724989" />
-        <EdgeLayout
-          Id="Package\WILAYA.Paths[Sortie de source OLE DB]"
-          TopLeft="160.7999987185,176.599997988343">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="154.399997854233,177.399996736646"
-              Start="0,0"
-              End="154.399997854233,169.899996736646">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,84.6999983683229" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,84.6999983683229"
-                    Point2="0,88.6999983683229"
-                    Point3="4,88.6999983683229" />
-                  <mssgle:LineSegment
-                    End="150.399997854233,88.6999983683229" />
-                  <mssgle:CubicBezierSegment
-                    Point1="150.399997854233,88.6999983683229"
-                    Point2="154.399997854233,88.6999983683229"
-                    Point3="154.399997854233,92.6999983683229" />
-                  <mssgle:LineSegment
-                    End="154.399997854233,169.899996736646" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\WILAYA\Source OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\WILAYA\Destination OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\COMMUNE">
     <LayoutInfo>
@@ -3669,7 +3517,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\COMMUNE\Source OLE DB">
+    design-time-name="Package\COMMUNE\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3682,7 +3530,307 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\COMMUNE\Destination OLE DB">
+    design-time-name="Package\COMMUNE\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\INT_RSX">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\INT_RSX\Source OLE DB"
+          TopLeft="75.9999988675118,139.999997913837" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\INT_RSX\Destination OLE DB"
+          TopLeft="64.9999990314245,338.999994948506" />
+        <EdgeLayout
+          Id="Package\INT_RSX.Paths[Sortie de source OLE DB]"
+          TopLeft="150.499998949468,181.599997913837">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,157.399997034669"
+              Start="0,0"
+              End="0,149.899997034669">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,149.899997034669" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\INT_RSX\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\INT_RSX\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\R_TRAFIC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\R_TRAFIC\Destination OLE DB"
+          TopLeft="151.999997735024,311.999995350838" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\R_TRAFIC\Source OLE DB"
+          TopLeft="102.99999846518,108.999998375773" />
+        <EdgeLayout
+          Id="Package\R_TRAFIC.Paths[Sortie de source OLE DB]"
+          TopLeft="177.79999846518,150.599998375773">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.3999992698431,161.399996975064"
+              Start="0,0"
+              End="59.3999992698431,153.899996975064">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,76.6999984875321" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,76.6999984875321"
+                    Point2="0,80.6999984875321"
+                    Point3="4,80.6999984875321" />
+                  <mssgle:LineSegment
+                    End="55.3999992698431,80.6999984875321" />
+                  <mssgle:CubicBezierSegment
+                    Point1="55.3999992698431,80.6999984875321"
+                    Point2="59.3999992698431,80.6999984875321"
+                    Point3="59.3999992698431,84.6999984875321" />
+                  <mssgle:LineSegment
+                    End="59.3999992698431,153.899996975064" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\R_TRAFIC\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\R_TRAFIC\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\REGION">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\REGION\SOURCEOLTP"
+          TopLeft="19.2857143267685,2.29411764504792" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\REGION\Destination OLE DB"
+          TopLeft="127.142857413511,123.117646950906" />
+        <EdgeLayout
+          Id="Package\REGION.Paths[Sortie de source OLE DB]"
+          TopLeft="90.8857143267685,43.8941176450479">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="121.457143086742,79.2235293058582"
+              Start="0,0"
+              End="121.457143086742,71.7235293058582">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6117646529291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.6117646529291"
+                    Point2="0,39.6117646529291"
+                    Point3="4,39.6117646529291" />
+                  <mssgle:LineSegment
+                    End="117.457143086742,39.6117646529291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="117.457143086742,39.6117646529291"
+                    Point2="121.457143086742,39.6117646529291"
+                    Point3="121.457143086742,43.6117646529291" />
+                  <mssgle:LineSegment
+                    End="121.457143086742,71.7235293058582" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\REGION\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\REGION\SOURCEOLTP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ROUTEUR">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\ROUTEUR\Destination OLE DB"
+          TopLeft="65.9999990165234,332.999995037913" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\ROUTEUR\Source OLE DB"
+          TopLeft="123.999998152256,174.999997392297" />
+        <EdgeLayout
+          Id="Package\ROUTEUR.Paths[Sortie de source OLE DB]"
+          TopLeft="198.799998152256,216.599997392297">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-47.5999991357326,116.399997645617"
+              Start="0,0"
+              End="-47.5999991357326,108.899997645617">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.1999988228083" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,54.1999988228083"
+                    Point2="0,58.1999988228083"
+                    Point3="-4,58.1999988228083" />
+                  <mssgle:LineSegment
+                    End="-43.5999991357326,58.1999988228083" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-43.5999991357326,58.1999988228083"
+                    Point2="-47.5999991357326,58.1999988228083"
+                    Point3="-47.5999991357326,62.1999988228083" />
+                  <mssgle:LineSegment
+                    End="-47.5999991357326,108.899997645617" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ROUTEUR\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ROUTEUR\Source OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3698,15 +3846,15 @@
     design-time-name="Package\SITE">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\SITE\Source OLE DB"
-          TopLeft="85.9999987185002,177.999997347593" />
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\SITE\Destination OLE DB"
           TopLeft="71.9999989271164,370.999994471669" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\SITE\Source OLE DB"
+          TopLeft="85.9999987185002,177.999997347593" />
         <EdgeLayout
           Id="Package\SITE.Paths[Sortie de source OLE DB]"
           TopLeft="158.999998822808,219.599997347593">
@@ -3726,14 +3874,16 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\SITE\Source OLE DB">
+    design-time-name="Package\SITE\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3746,7 +3896,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\SITE\Destination OLE DB">
+    design-time-name="Package\SITE\Source OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3809,19 +3959,6 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\WAN\Source OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\WAN\Destination OLE DB">
     <Properties>
       <Property>
@@ -3834,71 +3971,8 @@
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\ROUTEUR">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\ROUTEUR\Source OLE DB"
-          TopLeft="123.999998152256,174.999997392297" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\ROUTEUR\Destination OLE DB"
-          TopLeft="65.9999990165234,332.999995037913" />
-        <EdgeLayout
-          Id="Package\ROUTEUR.Paths[Sortie de source OLE DB]"
-          TopLeft="198.799998152256,216.599997392297">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-47.5999991357326,116.399997645617"
-              Start="0,0"
-              End="-47.5999991357326,108.899997645617">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,54.1999988228083" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,54.1999988228083"
-                    Point2="0,58.1999988228083"
-                    Point3="-4,58.1999988228083" />
-                  <mssgle:LineSegment
-                    End="-43.5999991357326,58.1999988228083" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-43.5999991357326,58.1999988228083"
-                    Point2="-47.5999991357326,58.1999988228083"
-                    Point3="-47.5999991357326,62.1999988228083" />
-                  <mssgle:LineSegment
-                    End="-47.5999991357326,108.899997645617" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\ROUTEUR\Source OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\ROUTEUR\Destination OLE DB">
+    design-time-name="Package\WAN\Source OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3911,45 +3985,59 @@
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\INT_RSX">
+    design-time-name="Package\WILAYA">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
-          Id="Package\INT_RSX\Source OLE DB"
-          TopLeft="75.9999988675118,139.999997913837" />
+          Id="Package\WILAYA\Source OLE DB"
+          TopLeft="85.9999987185002,134.999997988343" />
         <NodeLayout
           Size="170.4,41.6"
-          Id="Package\INT_RSX\Destination OLE DB"
-          TopLeft="64.9999990314245,338.999994948506" />
+          Id="Package\WILAYA\Destination OLE DB"
+          TopLeft="229.999996572733,353.999994724989" />
         <EdgeLayout
-          Id="Package\INT_RSX.Paths[Sortie de source OLE DB]"
-          TopLeft="150.499998949468,181.599997913837">
+          Id="Package\WILAYA.Paths[Sortie de source OLE DB]"
+          TopLeft="160.7999987185,176.599997988343">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,157.399997034669"
+              EndConnector="154.399997854233,177.399996736646"
               Start="0,0"
-              End="0,149.899997034669">
+              End="154.399997854233,169.899996736646">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,149.899997034669" />
+                    End="0,84.6999983683229" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,84.6999983683229"
+                    Point2="0,88.6999983683229"
+                    Point3="4,88.6999983683229" />
+                  <mssgle:LineSegment
+                    End="150.399997854233,88.6999983683229" />
+                  <mssgle:CubicBezierSegment
+                    Point1="150.399997854233,88.6999983683229"
+                    Point2="154.399997854233,88.6999983683229"
+                    Point3="154.399997854233,92.6999983683229" />
+                  <mssgle:LineSegment
+                    End="154.399997854233,169.899996736646" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\INT_RSX\Source OLE DB">
+    design-time-name="Package\WILAYA\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3962,83 +4050,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\INT_RSX\Destination OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\R_TRAFIC">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\R_TRAFIC\Source OLE DB"
-          TopLeft="102.99999846518,108.999998375773" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\R_TRAFIC\Destination OLE DB"
-          TopLeft="151.999997735024,311.999995350838" />
-        <EdgeLayout
-          Id="Package\R_TRAFIC.Paths[Sortie de source OLE DB]"
-          TopLeft="177.79999846518,150.599998375773">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="59.3999992698431,161.399996975064"
-              Start="0,0"
-              End="59.3999992698431,153.899996975064">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,76.6999984875321" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,76.6999984875321"
-                    Point2="0,80.6999984875321"
-                    Point3="4,80.6999984875321" />
-                  <mssgle:LineSegment
-                    End="55.3999992698431,80.6999984875321" />
-                  <mssgle:CubicBezierSegment
-                    Point1="55.3999992698431,80.6999984875321"
-                    Point2="59.3999992698431,80.6999984875321"
-                    Point3="59.3999992698431,84.6999984875321" />
-                  <mssgle:LineSegment
-                    End="59.3999992698431,153.899996975064" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\R_TRAFIC\Source OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\R_TRAFIC\Destination OLE DB">
+    design-time-name="Package\WILAYA\Source OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

@@ -1,0 +1,2436 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/12/2026 9:55:04 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC-MAYASR"
+  DTS:CreatorName="PC-MAYASR\User"
+  DTS:DTSID="{81AB9511-27B5-474F-9BB5-7CC139BA84C9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="03_Chargement_DW"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{12FC9796-98C3-4799-A3C3-ED01D6DD98C4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{13545648-2068-4902-B534-AFF18160F0DE}"
+      DTS:ObjectName="localhost.WAN_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-03_Chargement_DW-{13545648-2068-4902-B534-AFF18160F0DE}localhost.WAN_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_ODS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6E2997E5-8C55-49C8-91A2-CF1645D92A88}"
+      DTS:ObjectName="localhost.WAN_ODS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_ODS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-03_Chargement_DW-{6E2997E5-8C55-49C8-91A2-CF1645D92A88}localhost.WAN_ODS;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_OLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EC2961BF-D1D6-464A-887E-9BE53ACBCC0F}"
+      DTS:ObjectName="localhost.WAN_OLTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_OLTP;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-03_Chargement_DW-{EC2961BF-D1D6-464A-887E-9BE53ACBCC0F}localhost.WAN_OLTP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dim_Date"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{DB0D7482-751D-443C-810B-995D9DA75820}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim_Date"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim_Date\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Date]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Date\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DateComplete]"
+                      cachedDataType="dbDate"
+                      cachedName="DateComplete"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateComplete]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateComplete]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Jour]"
+                      cachedDataType="ui1"
+                      cachedName="Jour"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Jour]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Jour]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NumMois]"
+                      cachedDataType="ui1"
+                      cachedName="NumMois"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NumMois]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NumMois]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomMois]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="NomMois"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomMois]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomMois]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Trimestre]"
+                      cachedDataType="ui1"
+                      cachedName="Trimestre"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Trimestre]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Trimestre]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="i2"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[MoisKey]"
+                      cachedDataType="i4"
+                      cachedName="MoisKey"
+                      externalMetadataColumnId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[MoisKey]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[MoisKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateComplete]"
+                      dataType="dbDate"
+                      name="DateComplete" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Jour]"
+                      dataType="ui1"
+                      name="Jour" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NumMois]"
+                      dataType="ui1"
+                      name="NumMois" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomMois]"
+                      dataType="wstr"
+                      length="10"
+                      name="NomMois" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Trimestre]"
+                      dataType="ui1"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i2"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[MoisKey]"
+                      dataType="i4"
+                      name="MoisKey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_Date\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH Bornes AS (
+  SELECT DATEFROMPARTS(YEAR(MIN(DateHeureReleve)),1,1) AS Debut,
+         DATEFROMPARTS(YEAR(MAX(DateHeureReleve)),12,31) AS Fin
+  FROM dbo.ods_ReleveTrafic),
+Cal AS (SELECT Debut AS D, Fin FROM Bornes
+        UNION ALL SELECT DATEADD(DAY,1,D), Fin FROM Cal WHERE D &lt; Fin)
+SELECT YEAR(D)*10000+MONTH(D)*100+DAY(D) AS DateKey, D AS DateComplete,
+  CAST(DAY(D) AS TINYINT) AS Jour, CAST(MONTH(D) AS TINYINT) AS NumMois,
+  CHOOSE(MONTH(D),N'Janvier',N'Février',N'Mars',N'Avril',N'Mai',N'Juin',
+    N'Juillet',N'Août',N'Septembre',N'Octobre',N'Novembre',N'Décembre') AS NomMois,
+  CAST((MONTH(D)+2)/3 AS TINYINT) AS Trimestre, CAST(YEAR(D) AS SMALLINT) AS Annee,
+  YEAR(D)*100+MONTH(D) AS MoisKey
+FROM Cal OPTION (MAXRECURSION 0);</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Date\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateComplete]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateComplete]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateComplete]"
+                      name="DateComplete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Jour]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Jour]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Jour]"
+                      name="Jour"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NumMois]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NumMois]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NumMois]"
+                      name="NumMois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomMois]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomMois]"
+                      length="9"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomMois]"
+                      name="NomMois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Trimestre]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Trimestre]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Trimestre]"
+                      name="Trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[MoisKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[MoisKey]"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[MoisKey]"
+                      name="MoisKey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateComplete]"
+                      dataType="dbDate"
+                      name="DateComplete" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Jour]"
+                      dataType="ui1"
+                      name="Jour" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NumMois]"
+                      dataType="ui1"
+                      name="NumMois" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomMois]"
+                      dataType="wstr"
+                      length="9"
+                      name="NomMois" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Trimestre]"
+                      dataType="ui1"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      dataType="i2"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[MoisKey]"
+                      dataType="i4"
+                      name="MoisKey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateComplete]"
+                      dataType="dbDate"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateComplete]"
+                      name="DateComplete" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Jour]"
+                      dataType="ui1"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Jour]"
+                      name="Jour" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NumMois]"
+                      dataType="ui1"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NumMois]"
+                      name="NumMois" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomMois]"
+                      dataType="wstr"
+                      length="9"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomMois]"
+                      name="NomMois" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Trimestre]"
+                      dataType="ui1"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Trimestre]"
+                      name="Trimestre" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[MoisKey]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[MoisKey]"
+                      name="MoisKey" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim_Date.Paths[Sortie de source OLE DB]"
+              endId="Package\Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim_Interface"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{FB00C495-98A6-40FB-A278-1082DFF9B3D6}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim_Interface"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim_Interface\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Interface]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Interface\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[InterfaceID]"
+                      cachedDataType="i4"
+                      cachedName="InterfaceID"
+                      externalMetadataColumnId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[InterfaceID]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[InterfaceID]" />
+                    <inputColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[BandePassante]"
+                      cachedDataType="i4"
+                      cachedName="BandePassante"
+                      externalMetadataColumnId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[BandePassante]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[BandePassante]" />
+                    <inputColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[RouterID]"
+                      cachedDataType="i4"
+                      cachedName="RouterID"
+                      externalMetadataColumnId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[RouterID]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[RouterID]" />
+                    <inputColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomSiteRouteur]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NomSiteRouteur"
+                      externalMetadataColumnId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomSiteRouteur]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteRouteur]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[InterfaceKey]"
+                      dataType="i4"
+                      name="InterfaceKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[InterfaceID]"
+                      dataType="i4"
+                      name="InterfaceID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[BandePassante]"
+                      dataType="i4"
+                      name="BandePassante" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[RouterID]"
+                      dataType="i4"
+                      name="RouterID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomSiteRouteur]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomSiteRouteur" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_Interface\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_Interface\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT I.InterfaceID, I.BandePassante, I.RouterID, S.NomSite AS NomSiteRouteur
+FROM ods_InterfaceReseau I
+JOIN ods_Routeur RT ON RT.RouterID = I.RouterID
+JOIN ods_Site S ON S.SiteID = RT.SiteID;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Interface\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[InterfaceID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[InterfaceID]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[InterfaceID]"
+                      name="InterfaceID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[BandePassante]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[BandePassante]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[BandePassante]"
+                      name="BandePassante"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[RouterID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[RouterID]"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[RouterID]"
+                      name="RouterID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteRouteur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomSiteRouteur]"
+                      length="100"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteRouteur]"
+                      name="NomSiteRouteur"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[InterfaceID]"
+                      dataType="i4"
+                      name="InterfaceID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[BandePassante]"
+                      dataType="i4"
+                      name="BandePassante" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[RouterID]"
+                      dataType="i4"
+                      name="RouterID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomSiteRouteur]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomSiteRouteur" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[InterfaceID]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[InterfaceID]"
+                      name="InterfaceID" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[BandePassante]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[BandePassante]"
+                      name="BandePassante" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[RouterID]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[RouterID]"
+                      name="RouterID" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomSiteRouteur]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomSiteRouteur]"
+                      name="NomSiteRouteur" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim_Interface.Paths[Sortie de source OLE DB]"
+              endId="Package\Dim_Interface\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\Dim_Interface\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim_Liaison"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{D472CBA8-D878-4523-BC19-242DF42FFFFF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim_Liaison"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim_Liaison\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Liaison]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Liaison\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[LiaisonID]"
+                      cachedDataType="i4"
+                      cachedName="LiaisonID"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LiaisonID]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LiaisonID]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CodeLiaison]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodeLiaison"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CodeLiaison]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CodeLiaison]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Capacite_Mbps]"
+                      cachedDataType="i4"
+                      cachedName="Capacite_Mbps"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Mbps]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Capacite_Mbps]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Operateur]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Operateur"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Operateur]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Operateur]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomSiteSource]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NomSiteSource"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomSiteSource]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteSource]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[TypeSiteSource]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="TypeSiteSource"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TypeSiteSource]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[TypeSiteSource]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomSiteCible]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NomSiteCible"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomSiteCible]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteCible]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[IDCommune]"
+                      cachedDataType="i4"
+                      cachedName="IDCommune"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDCommune]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDCommune]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomCommune]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="NomCommune"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomCommune]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomCommune]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[IDWilaya]"
+                      cachedDataType="i4"
+                      cachedName="IDWilaya"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDWilaya]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDWilaya]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomWilaya]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="NomWilaya"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomWilaya]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomWilaya]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[IDRegion]"
+                      cachedDataType="i4"
+                      cachedName="IDRegion"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDRegion]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDRegion]" />
+                    <inputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomRegion]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="NomRegion"
+                      externalMetadataColumnId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomRegion]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomRegion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LiaisonKey]"
+                      dataType="i4"
+                      name="LiaisonKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LiaisonID]"
+                      dataType="i4"
+                      name="LiaisonID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CodeLiaison]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodeLiaison" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Mbps]"
+                      dataType="i4"
+                      name="Capacite_Mbps" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Operateur]"
+                      dataType="wstr"
+                      length="50"
+                      name="Operateur" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomSiteSource]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomSiteSource" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TypeSiteSource]"
+                      dataType="wstr"
+                      length="25"
+                      name="TypeSiteSource" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomSiteCible]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomSiteCible" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDCommune]"
+                      dataType="i4"
+                      name="IDCommune" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomCommune]"
+                      dataType="wstr"
+                      length="80"
+                      name="NomCommune" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDWilaya]"
+                      dataType="i4"
+                      name="IDWilaya" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomWilaya]"
+                      dataType="wstr"
+                      length="50"
+                      name="NomWilaya" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDRegion]"
+                      dataType="i4"
+                      name="IDRegion" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomRegion]"
+                      dataType="wstr"
+                      length="30"
+                      name="NomRegion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_Liaison\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_Liaison\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT L.LiaisonID, L.CodeLiaison, L.Capacite_Mbps, L.Operateur,
+  SS.NomSite AS NomSiteSource, SS.TypeSite AS TypeSiteSource, SC.NomSite AS NomSiteCible,
+  C.IDCommune, C.NomCommune, W.IDWilaya, W.NomWilaya, R.IDRegion, R.NomRegion
+FROM ods_LiaisonWAN L
+JOIN ods_Site SS ON SS.SiteID = L.SiteSourceID
+LEFT JOIN ods_Site SC ON SC.SiteID = L.SiteCibleID
+JOIN ods_Commune C ON C.IDCommune = SS.IDCommune
+JOIN ods_Wilaya W ON W.IDWilaya = C.IDWilaya
+JOIN ods_Region R ON R.IDRegion = W.IDRegion;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Liaison\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LiaisonID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LiaisonID]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LiaisonID]"
+                      name="LiaisonID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CodeLiaison]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CodeLiaison]"
+                      length="10"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CodeLiaison]"
+                      name="CodeLiaison"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Capacite_Mbps]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Capacite_Mbps]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Capacite_Mbps]"
+                      name="Capacite_Mbps"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Operateur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Operateur]"
+                      length="50"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Operateur]"
+                      name="Operateur"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteSource]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomSiteSource]"
+                      length="100"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteSource]"
+                      name="NomSiteSource"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[TypeSiteSource]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[TypeSiteSource]"
+                      length="25"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[TypeSiteSource]"
+                      name="TypeSiteSource"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteCible]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomSiteCible]"
+                      length="100"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomSiteCible]"
+                      name="NomSiteCible"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDCommune]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IDCommune]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDCommune]"
+                      name="IDCommune"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomCommune]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomCommune]"
+                      length="80"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomCommune]"
+                      name="NomCommune"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDWilaya]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IDWilaya]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDWilaya]"
+                      name="IDWilaya"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomWilaya]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomWilaya]"
+                      length="50"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomWilaya]"
+                      name="NomWilaya"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDRegion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IDRegion]"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IDRegion]"
+                      name="IDRegion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomRegion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomRegion]"
+                      length="30"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[NomRegion]"
+                      name="NomRegion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LiaisonID]"
+                      dataType="i4"
+                      name="LiaisonID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CodeLiaison]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodeLiaison" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Capacite_Mbps]"
+                      dataType="i4"
+                      name="Capacite_Mbps" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Operateur]"
+                      dataType="wstr"
+                      length="50"
+                      name="Operateur" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomSiteSource]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomSiteSource" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[TypeSiteSource]"
+                      dataType="wstr"
+                      length="25"
+                      name="TypeSiteSource" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomSiteCible]"
+                      dataType="wstr"
+                      length="100"
+                      name="NomSiteCible" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IDCommune]"
+                      dataType="i4"
+                      name="IDCommune" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomCommune]"
+                      dataType="wstr"
+                      length="80"
+                      name="NomCommune" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IDWilaya]"
+                      dataType="i4"
+                      name="IDWilaya" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomWilaya]"
+                      dataType="wstr"
+                      length="50"
+                      name="NomWilaya" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IDRegion]"
+                      dataType="i4"
+                      name="IDRegion" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[NomRegion]"
+                      dataType="wstr"
+                      length="30"
+                      name="NomRegion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LiaisonID]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LiaisonID]"
+                      name="LiaisonID" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CodeLiaison]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CodeLiaison]"
+                      name="CodeLiaison" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Capacite_Mbps]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Capacite_Mbps]"
+                      name="Capacite_Mbps" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Operateur]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Operateur]"
+                      name="Operateur" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomSiteSource]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomSiteSource]"
+                      name="NomSiteSource" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[TypeSiteSource]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[TypeSiteSource]"
+                      name="TypeSiteSource" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomSiteCible]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomSiteCible]"
+                      name="NomSiteCible" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IDCommune]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IDCommune]"
+                      name="IDCommune" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomCommune]"
+                      dataType="wstr"
+                      length="80"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomCommune]"
+                      name="NomCommune" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IDWilaya]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IDWilaya]"
+                      name="IDWilaya" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomWilaya]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomWilaya]"
+                      name="NomWilaya" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IDRegion]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IDRegion]"
+                      name="IDRegion" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomRegion]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[NomRegion]"
+                      name="NomRegion" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim_Liaison.Paths[Sortie de source OLE DB]"
+              endId="Package\Dim_Liaison\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\Dim_Liaison\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fait_Prestataire"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{AE9987CA-126F-475D-BE73-936A69EFCCE4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fait_Prestataire"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fait_Trafic"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{BE1C9FEB-6728-4FCE-A2FF-62E5BD94844F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fait_Trafic"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Fait_Trafic\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml"></property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fait_Trafic\Recherche.Connections[OleDbConnection]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fait_Trafic\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fait_Trafic\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\Fait_Trafic\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Fait_Trafic\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\Fait_Trafic\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Fait_Trafic\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\Fait_Trafic\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fait_Trafic\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT T.ReleveID, CONVERT(INT, CONVERT(CHAR(8), T.DateHeureReleve, 112)) AS DateKey,
+  T.DateHeureReleve, T.DebitEntrant_Mbps, T.DebitSortant_Mbps,
+  T.OctetsEntrants, T.OctetsSortants, T.TauxErreur_Pct, T.InterfaceID, I.LiaisonID
+FROM ods_ReleveTrafic T
+JOIN ods_InterfaceReseau I ON I.InterfaceID = T.InterfaceID;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fait_Trafic\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.WAN_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[ReleveID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[ReleveID]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[ReleveID]"
+                      name="ReleveID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateHeureReleve]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateHeureReleve]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DateHeureReleve]"
+                      name="DateHeureReleve"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DebitEntrant_Mbps]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DebitEntrant_Mbps]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DebitEntrant_Mbps]"
+                      name="DebitEntrant_Mbps"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DebitSortant_Mbps]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DebitSortant_Mbps]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DebitSortant_Mbps]"
+                      name="DebitSortant_Mbps"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[OctetsEntrants]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[OctetsEntrants]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[OctetsEntrants]"
+                      name="OctetsEntrants"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[OctetsSortants]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[OctetsSortants]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[OctetsSortants]"
+                      name="OctetsSortants"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[TauxErreur_Pct]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[TauxErreur_Pct]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[TauxErreur_Pct]"
+                      name="TauxErreur_Pct"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[InterfaceID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[InterfaceID]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[InterfaceID]"
+                      name="InterfaceID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LiaisonID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LiaisonID]"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LiaisonID]"
+                      name="LiaisonID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[ReleveID]"
+                      dataType="i8"
+                      name="ReleveID" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DateHeureReleve]"
+                      dataType="dbTimeStamp2"
+                      name="DateHeureReleve" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DebitEntrant_Mbps]"
+                      dataType="numeric"
+                      name="DebitEntrant_Mbps"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DebitSortant_Mbps]"
+                      dataType="numeric"
+                      name="DebitSortant_Mbps"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[OctetsEntrants]"
+                      dataType="i8"
+                      name="OctetsEntrants" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[OctetsSortants]"
+                      dataType="i8"
+                      name="OctetsSortants" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[TauxErreur_Pct]"
+                      dataType="numeric"
+                      name="TauxErreur_Pct"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[InterfaceID]"
+                      dataType="i4"
+                      name="InterfaceID" />
+                    <externalMetadataColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LiaisonID]"
+                      dataType="i4"
+                      name="LiaisonID" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ReleveID]"
+                      dataType="i8"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ReleveID]"
+                      name="ReleveID" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateHeureReleve]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DateHeureReleve]"
+                      name="DateHeureReleve" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DebitEntrant_Mbps]"
+                      dataType="numeric"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DebitEntrant_Mbps]"
+                      name="DebitEntrant_Mbps"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DebitSortant_Mbps]"
+                      dataType="numeric"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DebitSortant_Mbps]"
+                      name="DebitSortant_Mbps"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[OctetsEntrants]"
+                      dataType="i8"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[OctetsEntrants]"
+                      name="OctetsEntrants" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[OctetsSortants]"
+                      dataType="i8"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[OctetsSortants]"
+                      name="OctetsSortants" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[TauxErreur_Pct]"
+                      dataType="numeric"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[TauxErreur_Pct]"
+                      name="TauxErreur_Pct"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[InterfaceID]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[InterfaceID]"
+                      name="InterfaceID" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LiaisonID]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LiaisonID]"
+                      name="LiaisonID" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Fait_Trafic.Paths[Sortie de source OLE DB]"
+              endId="Package\Fait_Trafic\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\Fait_Trafic\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\vider_DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{BA87ECFC-E455-4F1B-8D7A-06ACEB887D38}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="vider_DW"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{13545648-2068-4902-B534-AFF18160F0DE}"
+          SQLTask:SqlStatementSource="Configurez les propriétés nécessaires à l'exécution des instructions et des procédures stockées SQL à l'aide de la connexion sélectionnée." xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{9844EC98-13BE-4A70-AE0E-ABE7F92D4D67}"
+      DTS:From="Package\vider_DW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Dim_Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A2DB263F-8238-472D-8ADC-1840C19A8985}"
+      DTS:From="Package\Dim_Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Dim_Liaison" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{426FF448-8C74-43E6-AA39-96752CEF74B1}"
+      DTS:From="Package\Dim_Liaison"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Dim_Interface" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{7369093A-69E4-4C1A-84D6-02FE355C8D97}"
+      DTS:From="Package\Dim_Interface"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Fait_Trafic" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{EA0E8119-EAA9-4DC6-8204-FF6C54B359B3}"
+      DTS:From="Package\Fait_Trafic"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Fait_Prestataire" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="124,41.6"
+          Id="Package\vider_DW"
+          TopLeft="8.57142858967487,0.764705881682634" />
+        <NodeLayout
+          Size="124.8,41.6"
+          Id="Package\Dim_Date"
+          TopLeft="10.0000000212873,80.2941175766779" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="71.4857143054811,42.3647058816826">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.9294116949953"
+              Start="0,0"
+              End="0,30.4294116949953">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4294116949953" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="135.2,41.6"
+          Id="Package\Dim_Liaison"
+          TopLeft="0,163.647058680086" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="70.0000000106436,121.894117576678">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.7529411034085"
+              Start="0,0"
+              End="0,34.2529411034085">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.2529411034085" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Dim_Interface"
+          TopLeft="178.57142895156,160.588235153356" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="135.2,182.917646916721">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43.3714289515602,0"
+              Start="0,0"
+              End="35.8714289515602,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="35.8714289515602,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="128,41.6"
+          Id="Package\Fait_Trafic"
+          TopLeft="407.142858009557,165.176470443452" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="324.17142895156,183.682352798404">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="82.9714290579972,0"
+              Start="0,0"
+              End="75.4714290579972,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="75.4714290579972,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Fait_Prestataire"
+          TopLeft="335.000000713127,246.999999783495" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="471.142858009557,206.776470443452">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-60.1428572964303,40.2235293400432"
+              Start="0,0"
+              End="-60.1428572964303,32.7235293400432">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.1117646700216" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.1117646700216"
+                    Point2="0,20.1117646700216"
+                    Point3="-4,20.1117646700216" />
+                  <mssgle:LineSegment
+                    End="-56.1428572964303,20.1117646700216" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-56.1428572964303,20.1117646700216"
+                    Point2="-60.1428572964303,20.1117646700216"
+                    Point3="-60.1428572964303,24.1117646700216" />
+                  <mssgle:LineSegment
+                    End="-60.1428572964303,32.7235293400432" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Dim_Date">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Dim_Date\Source OLE DB"
+          TopLeft="68.9999989718199,94.9999985843897" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Dim_Date\Destination OLE DB"
+          TopLeft="97.9999985396862,228.999996587634" />
+        <EdgeLayout
+          Id="Package\Dim_Date.Paths[Sortie de source OLE DB]"
+          TopLeft="143.79999897182,136.59999858439">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="39.3999995678664,92.3999980032444"
+              Start="0,0"
+              End="39.3999995678664,84.8999980032444">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.1999990016222" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42.1999990016222"
+                    Point2="0,46.1999990016222"
+                    Point3="4,46.1999990016222" />
+                  <mssgle:LineSegment
+                    End="35.3999995678664,46.1999990016222" />
+                  <mssgle:CubicBezierSegment
+                    Point1="35.3999995678664,46.1999990016222"
+                    Point2="39.3999995678664,46.1999990016222"
+                    Point3="39.3999995678664,50.1999990016222" />
+                  <mssgle:LineSegment
+                    End="39.3999995678664,84.8999980032444" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Dim_Liaison">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Dim_Liaison\Source OLE DB"
+          TopLeft="77.9999988377094,55.999999165535" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Dim_Liaison\Destination OLE DB"
+          TopLeft="100.999998494983,209.999996870756" />
+        <EdgeLayout
+          Id="Package\Dim_Liaison.Paths[Sortie de source OLE DB]"
+          TopLeft="152.799998837709,97.599999165535">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="33.3999996572733,112.399997705221"
+              Start="0,0"
+              End="33.3999996572733,104.899997705221">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.1999988526106" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,52.1999988526106"
+                    Point2="0,56.1999988526106"
+                    Point3="4,56.1999988526106" />
+                  <mssgle:LineSegment
+                    End="29.3999996572733,56.1999988526106" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.3999996572733,56.1999988526106"
+                    Point2="33.3999996572733,56.1999988526106"
+                    Point3="33.3999996572733,60.1999988526106" />
+                  <mssgle:LineSegment
+                    End="33.3999996572733,104.899997705221" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Dim_Interface">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Dim_Interface\Source OLE DB"
+          TopLeft="78.5714287386865,120.823529305858" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Dim_Interface\Destination OLE DB"
+          TopLeft="121.428571687061,234.764705676573" />
+        <EdgeLayout
+          Id="Package\Dim_Interface.Paths[Sortie de source OLE DB]"
+          TopLeft="153.371428738687,162.423529305858">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="53.2571429483745,72.3411763707144"
+              Start="0,0"
+              End="53.2571429483745,64.8411763707144">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.1705881853572" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.1705881853572"
+                    Point2="0,36.1705881853572"
+                    Point3="4,36.1705881853572" />
+                  <mssgle:LineSegment
+                    End="49.2571429483745,36.1705881853572" />
+                  <mssgle:CubicBezierSegment
+                    Point1="49.2571429483745,36.1705881853572"
+                    Point2="53.2571429483745,36.1705881853572"
+                    Point3="53.2571429483745,40.1705881853572" />
+                  <mssgle:LineSegment
+                    End="53.2571429483745,64.8411763707144" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Fait_Trafic">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,60.8"
+          Id="Package\Fait_Trafic\Source OLE DB"
+          TopLeft="38.9999994188547,29.9999995529652" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\Fait_Trafic\Recherche"
+          TopLeft="88.9999986737967,184.999997243285" />
+        <EdgeLayout
+          Id="Package\Fait_Trafic.Paths[Sortie de source OLE DB]"
+          TopLeft="113.799999418855,90.7999995529652">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="38.799999254942,94.19999769032"
+              Start="0,0"
+              End="38.799999254942,86.69999769032">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.09999884516" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.09999884516"
+                    Point2="0,47.09999884516"
+                    Point3="4,47.09999884516" />
+                  <mssgle:LineSegment
+                    End="34.799999254942,47.09999884516" />
+                  <mssgle:CubicBezierSegment
+                    Point1="34.799999254942,47.09999884516"
+                    Point2="38.799999254942,47.09999884516"
+                    Point3="38.799999254942,51.09999884516" />
+                  <mssgle:LineSegment
+                    End="38.799999254942,86.69999769032" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Date\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Date\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Liaison\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Liaison\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Interface\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Interface\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fait_Trafic\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
