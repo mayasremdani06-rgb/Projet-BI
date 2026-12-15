@@ -497,10 +497,4 @@ Toutes ces recommandations sont descriptives : aucune prédiction n'est utilisé
 * **Seuils** (80 % d'occupation, 3 % de perte, 50 % d'erreur) : règles de gestion à justifier dans le rapport.
 * **Aucune analyse prédictive**, conformément au sujet.
 
----
 
-## 12. Reste à faire
-* `Ctrl+S` sur les trois packages, commit Git, scripts SQL dans `05_Requetes`.
-* **Tableau de bord** : 4 cartes KPI, courbe du trafic mensuel par site (Q1), barres du top 10 (Q2), tableau des liaisons prioritaires (Q4), courbe du cumul du centre.
-* **Rapport** : contexte, modèles OLTP et multidimensionnel, dimensions conformes, ETL, règles de qualité, bilan des enregistrements, analyses, recommandations, limites.
-* **Livrables** : scripts, notice de reproduction (§6), CSV original intact, présentation et démonstration.
