@@ -10,10 +10,22 @@ Alimentation de WAN_OLTP (projet BI 04) - version 30 sites / 60 liaisons.
   - Types de liaison : MPLS / Fibre / SD-WAN (selon le site)
   - 1 releve toutes les 4 h du 01/01/2026 au 30/06/2026 (reproductible : seed fixe)
 
+ANOMALIES (147, injectees par defaut, sans violer les contraintes SQL) :
+  ReleveTrafic : 30 doublons, 40 releves manquants, 15 debits > bande passante,
+                 10 taux d'erreur aberrants (55-99 %), 10 octets nuls avec debit positif,
+                 10 releves a zero
+  LiaisonWAN.Operateur : 15 ecritures incorrectes ; Site.NomSite : 9 ; Commune : 4 ; Wilaya : 4
+  => 65 160 - 40 + 30 = 65 150 releves. Le journal est ecrit dans anomalies_oltp_injectees.csv
+     (meme dossier que ce script).
+
 Prerequis : executer 01_WAN_OLTP_creation.sql (version modifiee) avant ce script.
-Option --dry-run : genere et controle les donnees sans se connecter a SQL Server.
+Options :
+  --dry-run          genere et controle les donnees sans se connecter a SQL Server
+  --sans-anomalies   donnees propres (65 160 releves), sans journal d'anomalies
 """
 import sys
+import csv
+import os
 import random
 from datetime import datetime, timedelta
 
@@ -79,6 +91,15 @@ ID_DC = 1   # SiteID du Data Center (Alger) ; les 30 sites ont les SiteID 2 a 31
 # (rang = numero du site parmi les 30, 1..30 ; SiteID = rang + 1)
 # Principales qui saturent aux heures de pointe (cas d'analyse : sous-dimensionnement)
 SITES_CRITIQUES = {4, 6, 9, 12, 15, 19, 23, 26, 29}
+
+# Nombre d'anomalies injectees (voir le guide, section 1.2)
+NB_DOUBLONS, NB_MANQUANTS = 30, 40
+NB_DEBIT_SUP_BP, NB_ERREUR_ABERRANTE = 15, 10
+NB_OCTETS_NULS, NB_RELEVES_ZERO = 10, 10
+NB_OPERATEUR, NB_NOMSITE, NB_COMMUNE, NB_WILAYA = 15, 9, 4, 4
+SEED_ANOMALIES = 2026
+JOURNAL_ANOMALIES = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "anomalies_oltp_injectees.csv")
 
 
 def types_liaisons(site_id, classe):
@@ -167,6 +188,137 @@ def generer_releves(liaisons):
         curr += timedelta(hours=4)
 
 
+# ---------------------------------------------------------------------------
+# Injection d'anomalies (jeu de donnees propre -> jeu de donnees avec anomalies)
+# Toutes les anomalies respectent les contraintes SQL (PK, FK, CHECK) : seule la
+# qualite des donnees est degradee. Chaque anomalie est tracee dans le journal.
+# ---------------------------------------------------------------------------
+def _journal(rows, table, cle, colonne, anomalie, avant, apres):
+    rows.append((table, cle, colonne, anomalie, avant, apres))
+
+
+def injecter_anomalies_releves(releves, liaisons, journal):
+    """Retourne la liste des releves apres anomalies (65 160 - 40 + 30 = 65 150)."""
+    rnd = random.Random(SEED_ANOMALIES)
+    cap = {l[0]: l[3] for l in liaisons}                  # InterfaceID = LiaisonID -> bande passante
+    releves = list(releves)
+    nb = len(releves)
+    total = (NB_MANQUANTS + NB_DOUBLONS + NB_DEBIT_SUP_BP + NB_ERREUR_ABERRANTE
+             + NB_OCTETS_NULS + NB_RELEVES_ZERO)
+    # Lignes toutes distinctes : une ligne ne subit qu'une seule anomalie
+    idx = rnd.sample(range(nb), total)
+    it = iter(idx)
+    manquants = [next(it) for _ in range(NB_MANQUANTS)]
+    doublons = [next(it) for _ in range(NB_DOUBLONS)]
+    debit_sup = [next(it) for _ in range(NB_DEBIT_SUP_BP)]
+    erreur = [next(it) for _ in range(NB_ERREUR_ABERRANTE)]
+    octets0 = [next(it) for _ in range(NB_OCTETS_NULS)]
+    zero = [next(it) for _ in range(NB_RELEVES_ZERO)]
+
+    for i in debit_sup:                                   # debit > bande passante
+        rid, dt, d_in, d_out, o_in, o_out, err, itf = releves[i]
+        nouveau = round(cap[itf] * rnd.uniform(1.05, 1.40), 2)
+        _journal(journal, "ReleveTrafic", rid, "DebitEntrant_Mbps",
+                 "Débit supérieur à la bande passante", d_in, nouveau)
+        releves[i] = (rid, dt, nouveau, d_out, o_in, o_out, err, itf)
+
+    for i in erreur:                                      # taux d'erreur aberrant
+        rid, dt, d_in, d_out, o_in, o_out, err, itf = releves[i]
+        nouveau = round(rnd.uniform(55, 99), 2)
+        _journal(journal, "ReleveTrafic", rid, "TauxErreur_Pct",
+                 "Taux d'erreur aberrant", err, nouveau)
+        releves[i] = (rid, dt, d_in, d_out, o_in, o_out, nouveau, itf)
+
+    for i in octets0:                                     # octets nuls alors que le debit est positif
+        rid, dt, d_in, d_out, o_in, o_out, err, itf = releves[i]
+        if d_in <= 0:
+            d_in = 1.0
+        _journal(journal, "ReleveTrafic", rid, "OctetsEntrants",
+                 "Octets nuls avec débit positif", o_in, 0)
+        releves[i] = (rid, dt, d_in, d_out, 0, o_out, err, itf)
+
+    for i in zero:                                        # releve a zero (coupure / non collecte)
+        rid, dt, d_in, d_out, o_in, o_out, err, itf = releves[i]
+        _journal(journal, "ReleveTrafic", rid, "Débits et octets",
+                 "Relevé à zéro", f"{d_in}/{d_out}", "0/0")
+        releves[i] = (rid, dt, 0.0, 0.0, 0, 0, 0.0, itf)
+
+    suivant = releves[-1][0] + 1
+    for i in doublons:                                    # meme interface, meme horodatage, nouvel ID
+        rid, dt, d_in, d_out, o_in, o_out, err, itf = releves[i]
+        _journal(journal, "ReleveTrafic", suivant, "InterfaceID+DateHeureReleve",
+                 "Doublon (copie du relevé %d)" % rid, "", f"interface {itf} à {dt:%Y-%m-%d %H:%M}")
+        releves.append((suivant, dt, d_in, d_out, o_in, o_out, err, itf))
+        suivant += 1
+
+    for i in manquants:                                   # trous dans la serie de 4 h
+        rid, dt, *_rest, itf = releves[i]
+        _journal(journal, "ReleveTrafic", rid, "(ligne)",
+                 "Relevé manquant (trou de collecte)", f"interface {itf} à {dt:%Y-%m-%d %H:%M}", "absent")
+    suppr = set(manquants)
+    return [r for k, r in enumerate(releves) if k not in suppr]
+
+
+def _variante_operateur(valeur, rnd):
+    choix = rnd.choice(["maj", "min", "espace", "accent"])
+    if choix == "maj":
+        return valeur.upper(), "Opérateur en majuscules"
+    if choix == "min":
+        return valeur.lower(), "Opérateur en minuscules"
+    if choix == "espace":
+        return valeur + " ", "Opérateur avec espace en fin"
+    return valeur.replace("é", "e"), "Opérateur avec accent manquant"
+
+
+def injecter_anomalies_referentiel(wilayas, communes, sites, liaisons, journal):
+    """Anomalies d'ecriture sur Operateur, NomSite, NomCommune, NomWilaya (sans doublon de cle)."""
+    rnd = random.Random(SEED_ANOMALIES + 1)
+    liaisons, sites = list(liaisons), list(sites)
+    wilayas, communes = list(wilayas), list(communes)
+
+    for i in rnd.sample(range(len(liaisons)), NB_OPERATEUR):
+        l = liaisons[i]
+        nouveau, desc = _variante_operateur(l[4], rnd)
+        _journal(journal, "LiaisonWAN", l[0], "Operateur", desc, l[4], nouveau)
+        liaisons[i] = l[:4] + (nouveau,) + l[5:]
+
+    # le Data Center (index 0) reste intact
+    for n, i in enumerate(rnd.sample(range(1, len(sites)), NB_NOMSITE)):
+        s = sites[i]
+        if n < 5:
+            nouveau, desc = s[2].upper(), "Nom de site en majuscules"
+        else:
+            nouveau, desc = s[2].replace(" ", "  ", 1), "Nom de site avec double espace"
+        _journal(journal, "Site", s[0], "NomSite", desc, s[2], nouveau)
+        sites[i] = s[:2] + (nouveau,) + s[3:]
+
+    for i in rnd.sample(range(len(communes)), NB_COMMUNE):
+        c = communes[i]
+        nouveau = c[1].upper()
+        _journal(journal, "Commune", c[0], "NomCommune", "Nom de commune en majuscules", c[1], nouveau)
+        communes[i] = (c[0], nouveau, c[2])
+
+    modes = ["maj", "min", "debut", "debut"]
+    for mode, i in zip(modes, rnd.sample(range(len(wilayas)), NB_WILAYA)):
+        w = wilayas[i]
+        if mode == "maj":
+            nouveau, desc = w[1].upper(), "Nom de wilaya en majuscules"
+        elif mode == "min":
+            nouveau, desc = w[1].lower(), "Nom de wilaya en minuscules"
+        else:
+            nouveau, desc = " " + w[1], "Nom de wilaya avec espace en début"
+        _journal(journal, "Wilaya", w[0], "NomWilaya", desc, w[1], nouveau)
+        wilayas[i] = (w[0], nouveau, w[2])
+    return wilayas, communes, sites, liaisons
+
+
+def ecrire_journal(journal, chemin=JOURNAL_ANOMALIES):
+    with open(chemin, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["Table", "Cle", "Colonne", "Anomalie", "ValeurAvant", "ValeurApres"])
+        w.writerows(journal)
+
+
 def controles(sites, routeurs, liaisons, interfaces):
     """Verifie en Python les contraintes metier avant insertion."""
     assert len(sites) == 31 and len(liaisons) == 60 and len(interfaces) == 60
@@ -183,13 +335,26 @@ def controles(sites, routeurs, liaisons, interfaces):
     assert len({(i[4], i[1]) for i in interfaces}) == 60       # UQ (RouterID, NomInterface)
 
 
-def main(dry_run=False):
+def preparer_donnees(avec_anomalies):
+    """Retourne les donnees a inserer et le journal des anomalies (vide si propre)."""
     wilayas, communes, sites, routeurs, liaisons, interfaces = construire_referentiel()
-    controles(sites, routeurs, liaisons, interfaces)
+    controles(sites, routeurs, liaisons, interfaces)      # controles sur les donnees propres
+    releves = list(generer_releves(liaisons))
+    journal = []
+    if avec_anomalies:
+        releves = injecter_anomalies_releves(releves, liaisons, journal)
+        wilayas, communes, sites, liaisons = injecter_anomalies_referentiel(
+            wilayas, communes, sites, liaisons, journal)
+    return wilayas, communes, sites, routeurs, liaisons, interfaces, releves, journal
+
+
+def main(dry_run=False, avec_anomalies=True):
+    (wilayas, communes, sites, routeurs, liaisons, interfaces,
+     releves, journal) = preparer_donnees(avec_anomalies)
 
     if dry_run:
-        n = sum(1 for _ in generer_releves(liaisons))
-        print(f"[DRY-RUN OK] {len(sites)} sites (dont 1 Data Center), {len(liaisons)} liaisons, {n} relevés.")
+        print(f"[DRY-RUN OK] {len(sites)} sites (dont 1 Data Center), {len(liaisons)} liaisons, "
+              f"{len(releves)} relevés, {len(journal)} anomalies.")
         return
 
     import pyodbc
@@ -215,18 +380,20 @@ def main(dry_run=False):
 
     sql = """INSERT INTO ReleveTrafic (ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,
              OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"""
-    batch, total = [], 0
-    for row in generer_releves(liaisons):
-        batch.append(row)
-        if len(batch) >= 10000:
-            cur.executemany(sql, batch); total += len(batch); batch.clear()
-    if batch:
-        cur.executemany(sql, batch); total += len(batch)
+    total = 0
+    for debut in range(0, len(releves), 10000):
+        lot = releves[debut:debut + 10000]
+        cur.executemany(sql, lot)
+        total += len(lot)
 
     conn.commit()
-    print(f"[SUCCÈS] WAN_OLTP alimentée : {len(sites)} sites (dont 1 Data Center), {len(liaisons)} liaisons, {total} relevés.")
     conn.close()
+    if avec_anomalies:
+        ecrire_journal(journal)
+    print(f"[SUCCÈS] WAN_OLTP alimentée : {len(sites)} sites (dont 1 Data Center), {len(liaisons)} liaisons, "
+          f"{total} relevés, {len(journal)} anomalies injectées"
+          + (f" (journal : {JOURNAL_ANOMALIES})." if avec_anomalies else " (mode sans anomalies)."))
 
 
 if __name__ == "__main__":
-    main(dry_run="--dry-run" in sys.argv)
+    main(dry_run="--dry-run" in sys.argv, avec_anomalies="--sans-anomalies" not in sys.argv)
