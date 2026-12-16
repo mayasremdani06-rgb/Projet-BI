@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="03_Chargement_DW"
   DTS:PackageType="5"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{73920427-B294-464F-8780-A82D56FE5EED}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{510AC653-7643-4E55-87D7-FB590D195685}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1745,7 +1745,7 @@ where [refTable].[CodeLiaison] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
-                  name="ParameterMap">#{Package\Fait_Prestataire\44:invalid};</property>
+                  name="ParameterMap">#{Package\Fait_Prestataire\137:invalid};</property>
                 <property
                   dataType="System.Int32"
                   description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
@@ -2696,8 +2696,7 @@ FROM r
 WHERE rn = 1                                                     -- 1 relevé par interface et horodatage
   AND DebitEntrant_Mbps &lt;= BandePassante AND DebitSortant_Mbps &lt;= BandePassante
   AND TauxErreur_Pct &lt;= 50
-  AND NOT (DebitEntrant_Mbps = 0 AND DebitSortant_Mbps = 0)      -- relevés à zéro
-  AND NOT (OctetsEntrants = 0 AND DebitEntrant_Mbps &gt; 0);        -- octets incohérents</property>
+  AND NOT (DebitEntrant_Mbps = 0 AND DebitSortant_Mbps = 0);     -- relevés à zéro</property>
                 <property
                   dataType="System.String"
                   description="Variable contenant la commande SQL à exécuter."
@@ -2986,6 +2985,40 @@ WHERE rn = 1                                                     -- 1 relevé pa
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\journal_dw"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{82595220-0BA6-4B1F-B9AE-B9FFBC10AACE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="journal_dw"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6E2997E5-8C55-49C8-91A2-CF1645D92A88}"
+          SQLTask:SqlStatementSource="DECLARE @lot UNIQUEIDENTIFIER = NEWID();&#xA;DECLARE @lus INT  = (SELECT COUNT(*) FROM dbo.ods_ReleveTrafic);&#xA;DECLARE @ch  INT  = (SELECT COUNT(*) FROM WAN_DW.dbo.Fait_Trafic);&#xA;DECLARE @q   INT  = (SELECT COUNT(*) FROM dbo.ods_Quarantaine_Trafic);&#xA;DECLARE @dbl INT  = @lus - (SELECT COUNT(*) FROM (SELECT 1 AS x FROM dbo.ods_ReleveTrafic&#xA;                            GROUP BY InterfaceID, DateHeureReleve) d);&#xA;DECLARE @alt INT  = (SELECT COUNT(*) FROM dbo.ods_ReleveTrafic&#xA;                     WHERE OctetsEntrants = 0 AND DebitEntrant_Mbps &gt; 0);&#xA;&#xA;INSERT INTO dbo.ETL_Log (IDLot, Package, Etape, NbLus, NbCharges, NbCorriges, NbRejetes, NbQuarantaine, Statut, Message, DateLog)&#xA;VALUES (@lot, '03_Chargement_DW', 'Fait_Trafic', @lus, @ch, 0, @dbl, @q,&#xA;        CASE WHEN @lus = @ch + @q + @dbl THEN 'OK' ELSE 'ECART' END,&#xA;        N'Doublons supprimés : ' + CAST(@dbl AS NVARCHAR(10))&#xA;        + N' ; alertes octets nuls conservées : ' + CAST(@alt AS NVARCHAR(10)),&#xA;        SYSDATETIME());&#xA;&#xA;DECLARE @lp INT = (SELECT COUNT(*) FROM dbo.ods_RelevePrestataire);&#xA;DECLARE @cp INT = (SELECT COUNT(*) FROM WAN_DW.dbo.Fait_Prestataire);&#xA;INSERT INTO dbo.ETL_Log (IDLot, Package, Etape, NbLus, NbCharges, NbCorriges, NbRejetes, NbQuarantaine, Statut, Message, DateLog)&#xA;VALUES (@lot, '03_Chargement_DW', 'Fait_Prestataire', @lp, @cp, 0, 0, 0,&#xA;        CASE WHEN @lp = @cp THEN 'OK' ELSE 'ECART' END,&#xA;        N'Données déjà nettoyées par 02_Staging_Nettoyage_CSV', SYSDATETIME());" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Prestatire_rejeter"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{F13D9BB2-A76F-4D12-ADC8-1B976F63B12F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Prestatire_rejeter"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6E2997E5-8C55-49C8-91A2-CF1645D92A88}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Quarantaine_Trafic;   -- réexécution sans doublon&#xA;&#xA;WITH r AS (&#xA;    SELECT t.ReleveID, t.DateHeureReleve, t.DebitEntrant_Mbps, t.DebitSortant_Mbps,&#xA;           t.OctetsEntrants, t.OctetsSortants, t.TauxErreur_Pct, t.InterfaceID, i.BandePassante,&#xA;           ROW_NUMBER() OVER (PARTITION BY t.InterfaceID, t.DateHeureReleve&#xA;                              ORDER BY t.ReleveID) AS rn&#xA;    FROM dbo.ods_ReleveTrafic t&#xA;    JOIN dbo.ods_InterfaceReseau i ON i.InterfaceID = t.InterfaceID&#xA;)&#xA;INSERT INTO dbo.ods_Quarantaine_Trafic&#xA;      (ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,&#xA;       OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID, Motif)&#xA;SELECT ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,&#xA;       OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID,&#xA;       CASE WHEN DebitEntrant_Mbps &gt; BandePassante OR DebitSortant_Mbps &gt; BandePassante&#xA;                 THEN N'Débit supérieur à la bande passante'&#xA;            WHEN TauxErreur_Pct &gt; 50 THEN N'Taux d''erreur aberrant'&#xA;            ELSE N'Relevé à zéro' END&#xA;FROM r&#xA;WHERE rn = 1&#xA;  AND (DebitEntrant_Mbps &gt; BandePassante OR DebitSortant_Mbps &gt; BandePassante&#xA;       OR TauxErreur_Pct &gt; 50&#xA;       OR (DebitEntrant_Mbps = 0 AND DebitSortant_Mbps = 0));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\vider_DW"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
@@ -3044,6 +3077,22 @@ WHERE rn = 1                                                     -- 1 relevé pa
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 4"
       DTS:To="Package\Fait_Prestataire" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{2D08E477-206E-4096-9070-53A132E7E5D6}"
+      DTS:From="Package\Fait_Prestataire"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 5"
+      DTS:To="Package\Prestatire_rejeter" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{B9B1862D-C366-4D5D-A4D1-AB002D34BB79}"
+      DTS:From="Package\Prestatire_rejeter"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 6"
+      DTS:To="Package\journal_dw" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -3203,6 +3252,70 @@ WHERE rn = 1                                                     -- 1 relevé pa
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\Prestatire_rejeter"
+          TopLeft="534.285715423068,251.588235073591" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 5]"
+          TopLeft="487.000000713127,270.094117428543">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="47.2857147099414,0"
+              Start="0,0"
+              End="39.7857147099414,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="39.7857147099414,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130.4,41.6"
+          Id="Package\journal_dw"
+          TopLeft="574.489797141305,358.319327417012" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 6]"
+          TopLeft="614.285715423068,293.188235073591">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="25.4040817182371,65.131092343421"
+              Start="0,0"
+              End="25.4040817182371,57.631092343421">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5655461717105" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.5655461717105"
+                    Point2="0,32.5655461717105"
+                    Point3="4,32.5655461717105" />
+                  <mssgle:LineSegment
+                    End="21.4040817182371,32.5655461717105" />
+                  <mssgle:CubicBezierSegment
+                    Point1="21.4040817182371,32.5655461717105"
+                    Point2="25.4040817182371,32.5655461717105"
+                    Point3="25.4040817182371,36.5655461717105" />
+                  <mssgle:LineSegment
+                    End="25.4040817182371,57.631092343421" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -3210,7 +3323,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
     design-time-name="Package\Dim_Date">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Dim_Date\Destination OLE DB"
@@ -3250,9 +3363,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -3438,6 +3549,46 @@ WHERE rn = 1                                                     -- 1 relevé pa
           Size="170.4,41.6"
           Id="Package\Fait_Prestataire\Destination OLE DB"
           TopLeft="477.999992877245,266.99999602139" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Fait_Prestataire\Source OLE DB"
+          TopLeft="84.9999987334013,48.9999992698431" />
+        <EdgeLayout
+          Id="Package\Fait_Prestataire.Paths[Sortie de source OLE DB]"
+          TopLeft="159.799998733401,90.5999992698431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-21.1999998509884,74.3999982714653"
+              Start="0,0"
+              End="-21.1999998509884,66.8999982714653">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.1999991357326" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.1999991357326"
+                    Point2="0,37.1999991357326"
+                    Point3="-4,37.1999991357326" />
+                  <mssgle:LineSegment
+                    End="-17.1999998509884,37.1999991357326" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-17.1999998509884,37.1999991357326"
+                    Point2="-21.1999998509884,37.1999991357326"
+                    Point3="-21.1999998509884,41.1999991357326" />
+                  <mssgle:LineSegment
+                    End="-21.1999998509884,66.8999982714653" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Fait_Prestataire.Paths[Sortie de recherche avec correspondance]"
           TopLeft="138.599998882413,206.599997541308">
@@ -3474,60 +3625,74 @@ WHERE rn = 1                                                     -- 1 relevé pa
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Fait_Prestataire\Source OLE DB"
-          TopLeft="84.9999987334013,48.9999992698431" />
-        <EdgeLayout
-          Id="Package\Fait_Prestataire.Paths[Sortie de source OLE DB]"
-          TopLeft="159.799998733401,90.5999992698431">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-21.1999998509884,74.3999982714653"
-              Start="0,0"
-              End="-21.1999998509884,66.8999982714653">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,33.1999991357326" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,33.1999991357326"
-                    Point2="0,37.1999991357326"
-                    Point3="-4,37.1999991357326" />
-                  <mssgle:LineSegment
-                    End="-17.1999998509884,37.1999991357326" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-17.1999998509884,37.1999991357326"
-                    Point2="-21.1999998509884,37.1999991357326"
-                    Point3="-21.1999998509884,41.1999991357326" />
-                  <mssgle:LineSegment
-                    End="-21.1999998509884,66.8999982714653" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fait_Prestataire\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fait_Prestataire\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fait_Prestataire\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Fait_Trafic">
     <LayoutInfo>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="149.6,60.8"
+          Id="Package\Fait_Trafic\Source OLE DB"
+          TopLeft="38.9999994188547,29.9999995529652" />
+        <NodeLayout
           Size="127.2,41.6"
           Id="Package\Fait_Trafic\Recherche"
           TopLeft="88.9999986737967,184.999997243285" />
         <NodeLayout
-          Size="149.6,60.8"
-          Id="Package\Fait_Trafic\Source OLE DB"
-          TopLeft="38.9999994188547,29.9999995529652" />
+          Size="170.4,41.6"
+          Id="Package\Fait_Trafic\Destination OLE DB"
+          TopLeft="464.285715274057,183.529411603835" />
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\Fait_Trafic\Recherche 1"
+          TopLeft="284.285714890884,191.941176302344" />
         <EdgeLayout
           Id="Package\Fait_Trafic.Paths[Sortie de source OLE DB]"
           TopLeft="113.799999418855,90.7999995529652">
@@ -3562,38 +3727,6 @@ WHERE rn = 1                                                     -- 1 relevé pa
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="136.8,41.6"
-          Id="Package\Fait_Trafic\Recherche 1"
-          TopLeft="284.285714890884,191.941176302344" />
-        <EdgeLayout
-          Id="Package\Fait_Trafic.Paths[Sortie de recherche avec correspondance]"
-          TopLeft="216.199998673797,209.270586772815">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="68.0857162170873,0"
-              Start="0,0"
-              End="60.5857162170873,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="60.5857162170873,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-61.3841536102064,5,183.3540234375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Fait_Trafic\Destination OLE DB"
-          TopLeft="464.285715274057,183.529411603835" />
         <EdgeLayout
           Id="Package\Fait_Trafic.Paths[Sortie de recherche avec correspondance1]"
           TopLeft="421.085714890884,212.741176302344">
@@ -3630,9 +3763,41 @@ WHERE rn = 1                                                     -- 1 relevé pa
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fait_Trafic.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="216.199998673797,209.270586772815">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="68.0857162170873,0"
+              Start="0,0"
+              End="60.5857162170873,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="60.5857162170873,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-61.3841536102064,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fait_Trafic\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Fait_Trafic\Recherche">
     <Properties>
@@ -3649,38 +3814,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Fait_Trafic\Source OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Fait_Trafic\Recherche 1">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3701,7 +3835,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Fait_Prestataire\Recherche">
+    design-time-name="Package\Fait_Trafic\Recherche 1">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -3716,29 +3850,8 @@ WHERE rn = 1                                                     -- 1 relevé pa
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Fait_Prestataire\Destination OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Fait_Prestataire\Source OLE DB">
-    <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>

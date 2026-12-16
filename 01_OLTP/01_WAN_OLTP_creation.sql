@@ -43,7 +43,7 @@ CREATE TABLE Site (
     IDCommune INT           NOT NULL,
     CONSTRAINT PK_Site         PRIMARY KEY (SiteID),
     CONSTRAINT UQ_Site_Code    UNIQUE (CodeSite),
-    CONSTRAINT CK_Site_Type    CHECK (TypeSite IN (N'Data Center', N'Siège', N'Agence régionale')),
+    CONSTRAINT CK_Site_Type    CHECK (TypeSite IN (N'Data Center', N'Siège', N'Agence régionale', N'Agence', N'Petite agence')),
     CONSTRAINT FK_Site_Commune FOREIGN KEY (IDCommune) REFERENCES Commune(IDCommune)
 );
 

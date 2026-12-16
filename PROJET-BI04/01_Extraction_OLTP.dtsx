@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="01_Extraction_OLTP"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{41680E3C-653E-4377-950B-D0125DBDFE6A}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{ADC8336C-25EA-4EC5-886D-73C547B1767A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -118,6 +118,42 @@
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
           DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_OLTP;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{BE0C3736-C9B1-4626-9F33-5672A3F4B2AD}localhost.WAN_OLTP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{435951FC-3A76-407C-9888-13F00D9A1E76}"
+      DTS:ObjectName="localhost.WAN_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-01_Extraction_OLTP-{435951FC-3A76-407C-9888-13F00D9A1E76}localhost.WAN_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_ODS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{15A88DDD-D227-4FD1-A5A3-A79F96CBBE5A}"
+      DTS:ObjectName="localhost.WAN_ODS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_ODS;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-01_Extraction_OLTP-{15A88DDD-D227-4FD1-A5A3-A79F96CBBE5A}localhost.WAN_ODS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.WAN_OLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4221ED42-9833-4C77-9DC4-11D181D7ECB3}"
+      DTS:ObjectName="localhost.WAN_OLTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=WAN_OLTP;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-01_Extraction_OLTP-{4221ED42-9833-4C77-9DC4-11D181D7ECB3}localhost.WAN_OLTP;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -842,6 +878,23 @@
               startId="Package\INT_RSX\Source OLE DB.Outputs[Sortie de source OLE DB]" />
           </paths>
         </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\normalisation_ods"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{799A6381-9F78-477C-9142-7F3B17BACB21}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="normalisation_ods"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{15A88DDD-D227-4FD1-A5A3-A79F96CBBE5A}"
+          SQLTask:SqlStatementSource="-- Opérateur : casse, accent, espaces&#xA;UPDATE dbo.ods_LiaisonWAN&#xA;SET Operateur = N'Opérateur partenaire'&#xA;WHERE LTRIM(RTRIM(Operateur)) COLLATE Latin1_General_CI_AI = N'Operateur partenaire' COLLATE Latin1_General_CI_AI;&#xA;&#xA;-- NomSite, NomCommune, NomWilaya : espaces corrigés, première lettre de chaque mot en majuscule&#xA;UPDATE s SET NomSite = x.Propre&#xA;FROM dbo.ods_Site s&#xA;CROSS APPLY (SELECT STRING_AGG(UPPER(LEFT(value,1)) + LOWER(SUBSTRING(value,2,100)), ' ')&#xA;                    WITHIN GROUP (ORDER BY ordinal) AS Propre&#xA;             FROM STRING_SPLIT(LTRIM(RTRIM(s.NomSite)), ' ', 1) WHERE value &lt;&gt; '') x;&#xA;&#xA;UPDATE c SET NomCommune = x.Propre&#xA;FROM dbo.ods_Commune c&#xA;CROSS APPLY (SELECT STRING_AGG(UPPER(LEFT(value,1)) + LOWER(SUBSTRING(value,2,100)), ' ')&#xA;                    WITHIN GROUP (ORDER BY ordinal) AS Propre&#xA;             FROM STRING_SPLIT(LTRIM(RTRIM(c.NomCommune)), ' ', 1) WHERE value &lt;&gt; '') x;&#xA;&#xA;UPDATE w SET NomWilaya = x.Propre&#xA;FROM dbo.ods_Wilaya w&#xA;CROSS APPLY (SELECT STRING_AGG(UPPER(LEFT(value,1)) + LOWER(SUBSTRING(value,2,100)), ' ')&#xA;                    WITHIN GROUP (ORDER BY ordinal) AS Propre&#xA;             FROM STRING_SPLIT(LTRIM(RTRIM(w.NomWilaya)), ' ', 1) WHERE value &lt;&gt; '') x;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -3178,6 +3231,14 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 7"
       DTS:To="Package\R_TRAFIC" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{D380173D-B7ED-4DEB-A0D9-9A4CA78FDA7D}"
+      DTS:From="Package\R_TRAFIC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 8"
+      DTS:To="Package\normalisation_ods" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -3455,6 +3516,44 @@
                     Point3="34.4603176330156,48.6941175994681" />
                   <mssgle:LineSegment
                     End="64.6428575518789,48.6941175994681" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\normalisation_ods"
+          TopLeft="443.877551965307,432.605041637612" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 8]"
+          TopLeft="345.685714752516,469.682352547714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="98.191837212791,-16.2773109101023"
+              Start="0,0"
+              End="90.691837212791,-16.2773109101023">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="45.0959186063955,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="45.0959186063955,0"
+                    Point2="49.0959186063955,0"
+                    Point3="49.0959186063955,-4" />
+                  <mssgle:LineSegment
+                    End="49.0959186063955,-12.2773109101023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="49.0959186063955,-12.2773109101023"
+                    Point2="49.0959186063955,-16.2773109101023"
+                    Point3="53.0959186063955,-16.2773109101023" />
+                  <mssgle:LineSegment
+                    End="90.691837212791,-16.2773109101023" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3912,7 +4011,7 @@
     design-time-name="Package\WAN">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\WAN\Source OLE DB"
@@ -3952,7 +4051,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

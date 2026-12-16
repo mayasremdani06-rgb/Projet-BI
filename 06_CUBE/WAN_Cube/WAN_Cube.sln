@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37930.15 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "WAN_Cube", "WAN_Cube.dwproj", "{8FA85E8A-94A6-3005-EC3E-8BC0B18BCFC8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8FA85E8A-94A6-3005-EC3E-8BC0B18BCFC8}.Development|Default.ActiveCfg = Development
+		{8FA85E8A-94A6-3005-EC3E-8BC0B18BCFC8}.Development|Default.Build.0 = Development
+		{8FA85E8A-94A6-3005-EC3E-8BC0B18BCFC8}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {03E2ADEF-18FE-44AC-8C7B-0BB8A361D91B}
+	EndGlobalSection
+EndGlobal

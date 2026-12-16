@@ -1,0 +1,148 @@
+﻿Table;Cle;Colonne;Anomalie;ValeurAvant;ValeurApres
+ReleveTrafic;37843;DebitEntrant_Mbps;Débit supérieur à la bande passante;14.91;259.33
+ReleveTrafic;20251;DebitEntrant_Mbps;Débit supérieur à la bande passante;25.73;272.08
+ReleveTrafic;1622;DebitEntrant_Mbps;Débit supérieur à la bande passante;27.75;542.95
+ReleveTrafic;55562;DebitEntrant_Mbps;Débit supérieur à la bande passante;6.77;633.9
+ReleveTrafic;46588;DebitEntrant_Mbps;Débit supérieur à la bande passante;1.45;121.45
+ReleveTrafic;24173;DebitEntrant_Mbps;Débit supérieur à la bande passante;7.99;121.87
+ReleveTrafic;23826;DebitEntrant_Mbps;Débit supérieur à la bande passante;9.81;565.06
+ReleveTrafic;30217;DebitEntrant_Mbps;Débit supérieur à la bande passante;16.36;272.01
+ReleveTrafic;27671;DebitEntrant_Mbps;Débit supérieur à la bande passante;71.9;634.67
+ReleveTrafic;5944;DebitEntrant_Mbps;Débit supérieur à la bande passante;22.15;604.94
+ReleveTrafic;26135;DebitEntrant_Mbps;Débit supérieur à la bande passante;30.63;242.86
+ReleveTrafic;38386;DebitEntrant_Mbps;Débit supérieur à la bande passante;15.12;137.53
+ReleveTrafic;36337;DebitEntrant_Mbps;Débit supérieur à la bande passante;16.76;279.11
+ReleveTrafic;32667;DebitEntrant_Mbps;Débit supérieur à la bande passante;52.02;248.19
+ReleveTrafic;56835;DebitEntrant_Mbps;Débit supérieur à la bande passante;28.84;622.96
+ReleveTrafic;7632;TauxErreur_Pct;Taux d'erreur aberrant;0.48;84.47
+ReleveTrafic;27882;TauxErreur_Pct;Taux d'erreur aberrant;0.5;68.54
+ReleveTrafic;33185;TauxErreur_Pct;Taux d'erreur aberrant;0.9;90.19
+ReleveTrafic;52596;TauxErreur_Pct;Taux d'erreur aberrant;0.4;77.08
+ReleveTrafic;49162;TauxErreur_Pct;Taux d'erreur aberrant;0.69;76.07
+ReleveTrafic;56804;TauxErreur_Pct;Taux d'erreur aberrant;0.82;93.92
+ReleveTrafic;39333;TauxErreur_Pct;Taux d'erreur aberrant;1.24;74.05
+ReleveTrafic;57373;TauxErreur_Pct;Taux d'erreur aberrant;1.2;67.95
+ReleveTrafic;32181;TauxErreur_Pct;Taux d'erreur aberrant;1.19;66.84
+ReleveTrafic;26094;TauxErreur_Pct;Taux d'erreur aberrant;0.68;56.46
+ReleveTrafic;60081;OctetsEntrants;Octets nuls avec débit positif;47016000000;0
+ReleveTrafic;34384;OctetsEntrants;Octets nuls avec débit positif;44010000000;0
+ReleveTrafic;16951;OctetsEntrants;Octets nuls avec débit positif;27684000000;0
+ReleveTrafic;55344;OctetsEntrants;Octets nuls avec débit positif;4554000000;0
+ReleveTrafic;27523;OctetsEntrants;Octets nuls avec débit positif;105174000000;0
+ReleveTrafic;36963;OctetsEntrants;Octets nuls avec débit positif;573948000000;0
+ReleveTrafic;60702;OctetsEntrants;Octets nuls avec débit positif;7074000000;0
+ReleveTrafic;64374;OctetsEntrants;Octets nuls avec débit positif;6534000000;0
+ReleveTrafic;31405;OctetsEntrants;Octets nuls avec débit positif;22374000000;0
+ReleveTrafic;33617;OctetsEntrants;Octets nuls avec débit positif;312282000000;0
+ReleveTrafic;33947;Débits et octets;Relevé à zéro;6.5/6.75;0/0
+ReleveTrafic;52768;Débits et octets;Relevé à zéro;6.29/5.77;0/0
+ReleveTrafic;1664;Débits et octets;Relevé à zéro;2.4/2.27;0/0
+ReleveTrafic;37718;Débits et octets;Relevé à zéro;2.93/2.57;0/0
+ReleveTrafic;14715;Débits et octets;Relevé à zéro;48.85/50.29;0/0
+ReleveTrafic;50190;Débits et octets;Relevé à zéro;1.33/1.55;0/0
+ReleveTrafic;8455;Débits et octets;Relevé à zéro;21.26/20.73;0/0
+ReleveTrafic;53618;Débits et octets;Relevé à zéro;0.96/1.08;0/0
+ReleveTrafic;3204;Débits et octets;Relevé à zéro;4.93/4.16;0/0
+ReleveTrafic;63094;Débits et octets;Relevé à zéro;1.31/1.58;0/0
+ReleveTrafic;65161;InterfaceID+DateHeureReleve;Doublon (copie du relevé 44904);;interface 24 à 2026-05-05 16:00
+ReleveTrafic;65162;InterfaceID+DateHeureReleve;Doublon (copie du relevé 32132);;interface 32 à 2026-03-31 04:00
+ReleveTrafic;65163;InterfaceID+DateHeureReleve;Doublon (copie du relevé 44525);;interface 5 à 2026-05-04 16:00
+ReleveTrafic;65164;InterfaceID+DateHeureReleve;Doublon (copie du relevé 20594);;interface 14 à 2026-02-27 04:00
+ReleveTrafic;65165;InterfaceID+DateHeureReleve;Doublon (copie du relevé 13778);;interface 38 à 2026-02-08 04:00
+ReleveTrafic;65166;InterfaceID+DateHeureReleve;Doublon (copie du relevé 26033);;interface 53 à 2026-03-14 04:00
+ReleveTrafic;65167;InterfaceID+DateHeureReleve;Doublon (copie du relevé 16484);;interface 44 à 2026-02-15 16:00
+ReleveTrafic;65168;InterfaceID+DateHeureReleve;Doublon (copie du relevé 22785);;interface 45 à 2026-03-05 04:00
+ReleveTrafic;65169;InterfaceID+DateHeureReleve;Doublon (copie du relevé 64220);;interface 20 à 2026-06-28 08:00
+ReleveTrafic;65170;InterfaceID+DateHeureReleve;Doublon (copie du relevé 60904);;interface 4 à 2026-06-19 04:00
+ReleveTrafic;65171;InterfaceID+DateHeureReleve;Doublon (copie du relevé 23373);;interface 33 à 2026-03-06 20:00
+ReleveTrafic;65172;InterfaceID+DateHeureReleve;Doublon (copie du relevé 52766);;interface 26 à 2026-05-27 12:00
+ReleveTrafic;65173;InterfaceID+DateHeureReleve;Doublon (copie du relevé 24665);;interface 5 à 2026-03-10 12:00
+ReleveTrafic;65174;InterfaceID+DateHeureReleve;Doublon (copie du relevé 48888);;interface 48 à 2026-05-16 16:00
+ReleveTrafic;65175;InterfaceID+DateHeureReleve;Doublon (copie du relevé 33659);;interface 59 à 2026-04-04 08:00
+ReleveTrafic;65176;InterfaceID+DateHeureReleve;Doublon (copie du relevé 41794);;interface 34 à 2026-04-27 00:00
+ReleveTrafic;65177;InterfaceID+DateHeureReleve;Doublon (copie du relevé 5002);;interface 22 à 2026-01-14 20:00
+ReleveTrafic;65178;InterfaceID+DateHeureReleve;Doublon (copie du relevé 47390);;interface 50 à 2026-05-12 12:00
+ReleveTrafic;65179;InterfaceID+DateHeureReleve;Doublon (copie du relevé 22309);;interface 49 à 2026-03-03 20:00
+ReleveTrafic;65180;InterfaceID+DateHeureReleve;Doublon (copie du relevé 5877);;interface 57 à 2026-01-17 04:00
+ReleveTrafic;65181;InterfaceID+DateHeureReleve;Doublon (copie du relevé 36534);;interface 54 à 2026-04-12 08:00
+ReleveTrafic;65182;InterfaceID+DateHeureReleve;Doublon (copie du relevé 35263);;interface 43 à 2026-04-08 20:00
+ReleveTrafic;65183;InterfaceID+DateHeureReleve;Doublon (copie du relevé 19145);;interface 5 à 2026-02-23 04:00
+ReleveTrafic;65184;InterfaceID+DateHeureReleve;Doublon (copie du relevé 18849);;interface 9 à 2026-02-22 08:00
+ReleveTrafic;65185;InterfaceID+DateHeureReleve;Doublon (copie du relevé 29980);;interface 40 à 2026-03-25 04:00
+ReleveTrafic;65186;InterfaceID+DateHeureReleve;Doublon (copie du relevé 9234);;interface 54 à 2026-01-26 12:00
+ReleveTrafic;65187;InterfaceID+DateHeureReleve;Doublon (copie du relevé 57441);;interface 21 à 2026-06-09 12:00
+ReleveTrafic;65188;InterfaceID+DateHeureReleve;Doublon (copie du relevé 42258);;interface 18 à 2026-04-28 08:00
+ReleveTrafic;65189;InterfaceID+DateHeureReleve;Doublon (copie du relevé 46136);;interface 56 à 2026-05-09 00:00
+ReleveTrafic;65190;InterfaceID+DateHeureReleve;Doublon (copie du relevé 46951);;interface 31 à 2026-05-11 08:00
+ReleveTrafic;7807;(ligne);Relevé manquant (trou de collecte);interface 7 à 2026-01-22 16:00;absent
+ReleveTrafic;20938;(ligne);Relevé manquant (trou de collecte);interface 58 à 2026-02-28 00:00;absent
+ReleveTrafic;32933;(ligne);Relevé manquant (trou de collecte);interface 53 à 2026-04-02 08:00;absent
+ReleveTrafic;62348;(ligne);Relevé manquant (trou de collecte);interface 8 à 2026-06-23 04:00;absent
+ReleveTrafic;33543;(ligne);Relevé manquant (trou de collecte);interface 3 à 2026-04-04 04:00;absent
+ReleveTrafic;42415;(ligne);Relevé manquant (trou de collecte);interface 55 à 2026-04-28 16:00;absent
+ReleveTrafic;56361;(ligne);Relevé manquant (trou de collecte);interface 21 à 2026-06-06 12:00;absent
+ReleveTrafic;62453;(ligne);Relevé manquant (trou de collecte);interface 53 à 2026-06-23 08:00;absent
+ReleveTrafic;6727;(ligne);Relevé manquant (trou de collecte);interface 7 à 2026-01-19 16:00;absent
+ReleveTrafic;57942;(ligne);Relevé manquant (trou de collecte);interface 42 à 2026-06-10 20:00;absent
+ReleveTrafic;14634;(ligne);Relevé manquant (trou de collecte);interface 54 à 2026-02-10 12:00;absent
+ReleveTrafic;58643;(ligne);Relevé manquant (trou de collecte);interface 23 à 2026-06-12 20:00;absent
+ReleveTrafic;39390;(ligne);Relevé manquant (trou de collecte);interface 30 à 2026-04-20 08:00;absent
+ReleveTrafic;40730;(ligne);Relevé manquant (trou de collecte);interface 50 à 2026-04-24 00:00;absent
+ReleveTrafic;36475;(ligne);Relevé manquant (trou de collecte);interface 55 à 2026-04-12 04:00;absent
+ReleveTrafic;27566;(ligne);Relevé manquant (trou de collecte);interface 26 à 2026-03-18 12:00;absent
+ReleveTrafic;51340;(ligne);Relevé manquant (trou de collecte);interface 40 à 2026-05-23 12:00;absent
+ReleveTrafic;37524;(ligne);Relevé manquant (trou de collecte);interface 24 à 2026-04-15 04:00;absent
+ReleveTrafic;35902;(ligne);Relevé manquant (trou de collecte);interface 22 à 2026-04-10 16:00;absent
+ReleveTrafic;55208;(ligne);Relevé manquant (trou de collecte);interface 8 à 2026-06-03 08:00;absent
+ReleveTrafic;47877;(ligne);Relevé manquant (trou de collecte);interface 57 à 2026-05-13 20:00;absent
+ReleveTrafic;50894;(ligne);Relevé manquant (trou de collecte);interface 14 à 2026-05-22 08:00;absent
+ReleveTrafic;50340;(ligne);Relevé manquant (trou de collecte);interface 60 à 2026-05-20 16:00;absent
+ReleveTrafic;32172;(ligne);Relevé manquant (trou de collecte);interface 12 à 2026-03-31 08:00;absent
+ReleveTrafic;49220;(ligne);Relevé manquant (trou de collecte);interface 20 à 2026-05-17 16:00;absent
+ReleveTrafic;50665;(ligne);Relevé manquant (trou de collecte);interface 25 à 2026-05-21 16:00;absent
+ReleveTrafic;38439;(ligne);Relevé manquant (trou de collecte);interface 39 à 2026-04-17 16:00;absent
+ReleveTrafic;28908;(ligne);Relevé manquant (trou de collecte);interface 48 à 2026-03-22 04:00;absent
+ReleveTrafic;15725;(ligne);Relevé manquant (trou de collecte);interface 5 à 2026-02-13 16:00;absent
+ReleveTrafic;167;(ligne);Relevé manquant (trou de collecte);interface 47 à 2026-01-01 08:00;absent
+ReleveTrafic;40253;(ligne);Relevé manquant (trou de collecte);interface 53 à 2026-04-22 16:00;absent
+ReleveTrafic;5291;(ligne);Relevé manquant (trou de collecte);interface 11 à 2026-01-15 16:00;absent
+ReleveTrafic;7258;(ligne);Relevé manquant (trou de collecte);interface 58 à 2026-01-21 00:00;absent
+ReleveTrafic;18825;(ligne);Relevé manquant (trou de collecte);interface 45 à 2026-02-22 04:00;absent
+ReleveTrafic;53528;(ligne);Relevé manquant (trou de collecte);interface 8 à 2026-05-29 16:00;absent
+ReleveTrafic;6426;(ligne);Relevé manquant (trou de collecte);interface 6 à 2026-01-18 20:00;absent
+ReleveTrafic;29469;(ligne);Relevé manquant (trou de collecte);interface 9 à 2026-03-23 20:00;absent
+ReleveTrafic;753;(ligne);Relevé manquant (trou de collecte);interface 33 à 2026-01-03 00:00;absent
+ReleveTrafic;53397;(ligne);Relevé manquant (trou de collecte);interface 57 à 2026-05-29 04:00;absent
+ReleveTrafic;58391;(ligne);Relevé manquant (trou de collecte);interface 11 à 2026-06-12 04:00;absent
+LiaisonWAN;7;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;30;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;6;Operateur;Opérateur en majuscules;Opérateur partenaire;OPÉRATEUR PARTENAIRE
+LiaisonWAN;1;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;42;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;21;Operateur;Opérateur en majuscules;Opérateur partenaire;OPÉRATEUR PARTENAIRE
+LiaisonWAN;51;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;26;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;41;Operateur;Opérateur avec accent manquant;Opérateur partenaire;Operateur partenaire
+LiaisonWAN;12;Operateur;Opérateur en minuscules;Opérateur partenaire;opérateur partenaire
+LiaisonWAN;53;Operateur;Opérateur en minuscules;Opérateur partenaire;opérateur partenaire
+LiaisonWAN;54;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;23;Operateur;Opérateur avec espace en fin;Opérateur partenaire;Opérateur partenaire 
+LiaisonWAN;39;Operateur;Opérateur en minuscules;Opérateur partenaire;opérateur partenaire
+LiaisonWAN;49;Operateur;Opérateur avec accent manquant;Opérateur partenaire;Operateur partenaire
+Site;16;NomSite;Nom de site en majuscules;Site Boumerdes;SITE BOUMERDES
+Site;14;NomSite;Nom de site en majuscules;Site Medea;SITE MEDEA
+Site;7;NomSite;Nom de site en majuscules;Site Setif;SITE SETIF
+Site;27;NomSite;Nom de site en majuscules;Site Adrar;SITE ADRAR
+Site;31;NomSite;Nom de site en majuscules;Site El Oued;SITE EL OUED
+Site;13;NomSite;Nom de site avec double espace;Site Biskra;Site  Biskra
+Site;25;NomSite;Nom de site avec double espace;Site Bechar;Site  Bechar
+Site;12;NomSite;Nom de site avec double espace;Site Tlemcen;Site  Tlemcen
+Site;21;NomSite;Nom de site avec double espace;Site Djelfa;Site  Djelfa
+Commune;121;NomCommune;Nom de commune en majuscules;Commune Centre Tebessa;COMMUNE CENTRE TEBESSA
+Commune;251;NomCommune;Nom de commune en majuscules;Commune Centre Constantine;COMMUNE CENTRE CONSTANTINE
+Commune;111;NomCommune;Nom de commune en majuscules;Commune Centre Tamanrasset;COMMUNE CENTRE TAMANRASSET
+Commune;201;NomCommune;Nom de commune en majuscules;Commune Centre Saida;COMMUNE CENTRE SAIDA
+Wilaya;14;NomWilaya;Nom de wilaya en majuscules;Tiaret;TIARET
+Wilaya;6;NomWilaya;Nom de wilaya en minuscules;Bejaia;bejaia
+Wilaya;20;NomWilaya;Nom de wilaya avec espace en début;Saida; Saida
+Wilaya;11;NomWilaya;Nom de wilaya avec espace en début;Tamanrasset; Tamanrasset
