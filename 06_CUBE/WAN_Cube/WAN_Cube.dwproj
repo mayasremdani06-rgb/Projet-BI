@@ -6,10 +6,63 @@
     <Name>WAN_Cube.database</Name>
     <FullPath>WAN_Cube.database</FullPath>
   </Database>
+  <Cubes>
+    <ProjectItem>
+      <Name>Cube_WAN.cube</Name>
+      <FullPath>Cube_WAN.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>Cube_WAN.partitions</Name>
+          <FullPath>Cube_WAN.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Date.dim</Name>
+      <FullPath>Date.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Liaison.dim</Name>
+      <FullPath>Liaison.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Interface.dim</Name>
+      <FullPath>Interface.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <DataSources>
+    <ProjectItem>
+      <Name>WAN DW.ds</Name>
+      <FullPath>WAN DW.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>Vue_WAN.dsv</Name>
+      <FullPath>Vue_WAN.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
   <Configurations>
     <Configuration>
       <Name>Development</Name>
-      <Options />
+      <Options>
+        <ConnectionMappings>
+          <ConfigurationSetting>
+            <Id>WAN DW</Id>
+            <Name>WAN DW</Name>
+            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL.1;Data Source=PC-MAYASR;Integrated Security=SSPI;Initial Catalog=WAN_DW</Value>
+          </ConfigurationSetting>
+        </ConnectionMappings>
+        <ConnectionSecurityMappings>
+          <ConfigurationSetting>
+            <Id>WAN DW</Id>
+            <Name>WAN DW</Name>
+            <Value xsi:type="xsd:int">0</Value>
+          </ConfigurationSetting>
+        </ConnectionSecurityMappings>
+      </Options>
     </Configuration>
   </Configurations>
 </Project>

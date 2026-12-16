@@ -1,0 +1,239 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="a9458f5a-8959-4feb-9e3a-da6e5e7e1e91" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Interface</ID>
+  <Name>Interface</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1536" scrolltop="-3651" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7176" y="11049" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Interface" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="4064" height="3747" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000e00f0000a30e0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Interface" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1536</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-3651</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="152">
+            <Shape Id="Interface Key" Expanded="true">
+              <Attributes>
+                <Attribute Id="Interface Key" />
+                <Attribute Id="Bande Passante" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+            <Shape Id="Router ID" Expanded="false">
+              <Attributes>
+                <Attribute Id="Router ID" />
+              </Attributes>
+              <Position x="215" y="20" />
+            </Shape>
+            <Shape Id="Nom Site Routeur" Expanded="false">
+              <Attributes>
+                <Attribute Id="Nom Site Routeur" />
+              </Attributes>
+              <Position x="410" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="c64c99c1-123b-4cd5-b4fa-5c6d02ef3bda">
+    <DataSourceViewID>Vue_WAN</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="457bb319-117f-4ef1-bfe8-76e696dff6d7">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="aafbe5f3-2719-4eb4-be2b-5cf0fedaf4f6">
+      <ID>Interface Key</ID>
+      <Name>Interface</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6555244e-42dd-4255-aaa3-f1cc4602be8f">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fde3d4a0-b132-47a4-840e-66b624475aaa">
+            <TableID>dbo_Dim_Interface</TableID>
+            <ColumnID>InterfaceKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="fe361499-1ef1-4d4c-b49e-ea08284f0e10">
+        <DataType>WChar</DataType>
+        <DataSize>31</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="e226ddfa-71b0-4412-9587-a945e2ce000c">
+          <TableID>dbo_Dim_Interface</TableID>
+          <ColumnID>LibelleInterface</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="fe9f2586-be87-4a0f-b3b0-d5795394eeb5">
+          <AttributeID>Router ID</AttributeID>
+          <Name>Routeur</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="cd6299b1-888f-4e6f-9cf8-c52900a38f7b">
+          <AttributeID>Bande Passante</AttributeID>
+          <Name>Bande passante</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="adfeb16d-cd20-41ad-bb1e-a0acbecc17df">
+      <ID>Bande Passante</ID>
+      <Name>Bande passante</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b24471a9-3ccf-4470-91af-f5cbb89440ab">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="467400ec-a182-4aca-9df5-d076cbfa5389">
+            <TableID>dbo_Dim_Interface</TableID>
+            <ColumnID>BandePassante</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="d45cbc26-7608-43b1-b4cb-ee912626bcd0">
+        <DataType>WChar</DataType>
+        <DataSize>15</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="fbc94991-56fd-45c1-ba58-248de5f71143">
+          <TableID>dbo_Dim_Interface</TableID>
+          <ColumnID>LibelleBandePassante</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="95f341fe-a4be-4c1b-a7bb-560317353af0">
+      <ID>Router ID</ID>
+      <Name>Routeur</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="67cf7d33-79d5-462f-90fe-6d3f6b92f4de">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4f70999f-80ac-4a7d-a997-1dd325aca73e">
+            <TableID>dbo_Dim_Interface</TableID>
+            <ColumnID>RouterID</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="200d7bfa-902c-4cf0-9593-967223b6a4d9">
+        <DataType>WChar</DataType>
+        <DataSize>114</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="b7ea9852-8808-4333-9391-fad068719cfc">
+          <TableID>dbo_Dim_Interface</TableID>
+          <ColumnID>LibelleRouteur</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="eb7b9291-dfc3-432a-b4a7-d2fd453cf3ec">
+          <AttributeID>Nom Site Routeur</AttributeID>
+          <Name>Site routeur</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="f4dfcb3e-78db-4522-b304-fa3fcd7852c1">
+      <ID>Nom Site Routeur</ID>
+      <Name>Site routeur</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="59cfa5b4-6e47-48a8-bd36-d4d59b0fd878">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="8c82cfc1-5039-434d-8605-9ebae77600f5">
+            <TableID>dbo_Dim_Interface</TableID>
+            <ColumnID>NomSiteRouteur</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="6319cd4b-2702-40d5-af8a-30baf2ca5092">
+      <ID>Hiérarchie</ID>
+      <Name>Equipement</Name>
+      <Levels>
+        <Level dwd:design-time-name="2e8603e9-e9f4-41c5-9713-c07d62fd353b">
+          <ID>Site routeur</ID>
+          <Name>Site routeur</Name>
+          <SourceAttributeID>Nom Site Routeur</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="879de6ba-dee5-4c77-84a5-069a28c89c64">
+          <ID>Routeur</ID>
+          <Name>Routeur</Name>
+          <SourceAttributeID>Router ID</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="21adea7d-0631-4ff2-96ab-84ef1b8327c1">
+          <ID>Interface</ID>
+          <Name>Interface</Name>
+          <SourceAttributeID>Interface Key</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

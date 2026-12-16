@@ -6,6 +6,32 @@
   <Annotations>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2309" scrolltop="-1049" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7176" y="11049" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Liaison" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3217" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000910c000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Liaison" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
@@ -21,15 +47,15 @@
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
-      <Value>0</Value>
+      <Value>-2309</Value>
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
-      <Value>0</Value>
+      <Value>-1049</Value>
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
-      <Value>0</Value>
+      <Value>20</Value>
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
@@ -39,22 +65,66 @@
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
       <Value>100</Value>
     </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="130">
+            <Shape Id="Liaison Key" Expanded="true">
+              <Attributes>
+                <Attribute Id="Liaison Key" />
+                <Attribute Id="Operateur" />
+                <Attribute Id="Nom Site Cible" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+            <Shape Id="Nom Site Source" Expanded="true">
+              <Attributes>
+                <Attribute Id="Nom Site Source" />
+                <Attribute Id="Type Site Source" />
+              </Attributes>
+              <Position x="187" y="20" />
+            </Shape>
+            <Shape Id="ID Commune" Expanded="false">
+              <Attributes>
+                <Attribute Id="ID Commune" />
+              </Attributes>
+              <Position x="355" y="20" />
+            </Shape>
+            <Shape Id="ID Wilaya" Expanded="false">
+              <Attributes>
+                <Attribute Id="ID Wilaya" />
+              </Attributes>
+              <Position x="522" y="20" />
+            </Shape>
+            <Shape Id="ID Region" Expanded="false">
+              <Attributes>
+                <Attribute Id="ID Region" />
+              </Attributes>
+              <Position x="690" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
   </Annotations>
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
   <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="f4db3b0e-2ed2-4a90-9a0a-38f89b1e0c19">
     <DataSourceViewID>Vue_WAN</DataSourceViewID>
   </Source>
+  <UnknownMember>Visible</UnknownMember>
   <ErrorConfiguration dwd:design-time-name="9b8fda7c-f100-4bdb-a726-74a12b9be140">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
+  <UnknownMemberName>Inconnu</UnknownMemberName>
   <Attributes>
     <Attribute dwd:design-time-name="161beda5-62e2-480a-95c1-c7dc2b60a229">
       <ID>Liaison Key</ID>
-      <Name>Liaison Key</Name>
+      <Name>Liaison</Name>
       <Usage>Key</Usage>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="872a3f0c-6fc8-4553-97fd-9ba8d5073463">
@@ -74,33 +144,17 @@
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="51a2add7-b6c3-41a1-a243-4756a1133032">
-          <AttributeID>Operateur</AttributeID>
-          <Name>Operateur</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="d0d5db54-6de2-433e-b385-0a9a21a92fe0">
+        <AttributeRelationship dwd:design-time-name="2b17cefe-127e-4b7f-bc90-fb71d3a78b82">
           <AttributeID>Nom Site Source</AttributeID>
-          <Name>Nom Site Source</Name>
+          <Name>Site source</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="1a5c9f5e-a672-4c31-88d2-1af85d675a2b">
-          <AttributeID>Type Site Source</AttributeID>
-          <Name>Type Site Source</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="4ced3b60-5181-4bf9-9713-ea3a7493035d">
+        <AttributeRelationship dwd:design-time-name="fbc70d09-2bb9-4470-9f3c-aa0d7c5916f2">
           <AttributeID>Nom Site Cible</AttributeID>
-          <Name>Nom Site Cible</Name>
+          <Name>Site cible</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="9ea18e51-cae0-440b-a9e9-6dada048f5b1">
-          <AttributeID>ID Commune</AttributeID>
-          <Name>ID Commune</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="caf63c46-3add-420d-90c2-767ff20c2deb">
-          <AttributeID>ID Wilaya</AttributeID>
-          <Name>ID Wilaya</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="d0f566fa-7ba4-4cd0-9ce5-7c6512ef9ed9">
-          <AttributeID>ID Region</AttributeID>
-          <Name>ID Region</Name>
+        <AttributeRelationship dwd:design-time-name="1103df2b-ce0a-46e2-9a40-77c41749aa04">
+          <AttributeID>Operateur</AttributeID>
+          <Name>Opérateur</Name>
         </AttributeRelationship>
       </AttributeRelationships>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
@@ -108,11 +162,12 @@
     </Attribute>
     <Attribute dwd:design-time-name="4d020fc2-7462-456e-a1a0-4e1ca6dc3d5e">
       <ID>Operateur</ID>
-      <Name>Operateur</Name>
+      <Name>Opérateur</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="c8868eae-4381-4084-9c4d-b606fc11d926">
           <DataType>WChar</DataType>
           <DataSize>50</DataSize>
+          <NullProcessing>UnknownMember</NullProcessing>
           <Source xsi:type="ColumnBinding" dwd:design-time-name="47996aec-f172-44d3-a63b-1897832f6ceb">
             <TableID>dbo_Dim_Liaison</TableID>
             <ColumnID>Operateur</ColumnID>
@@ -125,7 +180,7 @@
     </Attribute>
     <Attribute dwd:design-time-name="805057db-df36-4063-8e2c-8fba96fcffe9">
       <ID>Nom Site Source</ID>
-      <Name>Nom Site Source</Name>
+      <Name>Site source</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="851df3b8-697b-4580-981c-66b4ef3b5287">
           <DataType>WChar</DataType>
@@ -136,13 +191,23 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="6a2b9b73-d7de-4932-a19f-01b6758545c3">
+          <AttributeID>ID Commune</AttributeID>
+          <Name>Commune</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="d6012c7e-2fae-4ddf-a0c5-997b301eed6e">
+          <AttributeID>Type Site Source</AttributeID>
+          <Name>Type de site</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
       <OrderBy>Key</OrderBy>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
     <Attribute dwd:design-time-name="8514551d-7560-45e5-a8cd-2a8974547479">
       <ID>Type Site Source</ID>
-      <Name>Type Site Source</Name>
+      <Name>Type de site</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="d0abe4fc-2df3-4ab5-a441-af609a2b855c">
           <DataType>WChar</DataType>
@@ -159,11 +224,12 @@
     </Attribute>
     <Attribute dwd:design-time-name="030c6247-cdf7-4870-b2c1-a04fbad02023">
       <ID>Nom Site Cible</ID>
-      <Name>Nom Site Cible</Name>
+      <Name>Site cible</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="844d9299-eb23-468a-90e2-2ed024adc2a7">
           <DataType>WChar</DataType>
           <DataSize>100</DataSize>
+          <NullProcessing>UnknownMember</NullProcessing>
           <Source xsi:type="ColumnBinding" dwd:design-time-name="80e4ebe9-f29d-47ea-8823-c7a1daa8f584">
             <TableID>dbo_Dim_Liaison</TableID>
             <ColumnID>NomSiteCible</ColumnID>
@@ -176,7 +242,7 @@
     </Attribute>
     <Attribute dwd:design-time-name="754a078f-8123-4d82-9505-85f7ec00e4b8">
       <ID>ID Commune</ID>
-      <Name>ID Commune</Name>
+      <Name>Commune</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="f159d2c1-ecdc-44b0-875f-6c91dfcaf182">
           <DataType>Integer</DataType>
@@ -186,13 +252,26 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <OrderBy>Key</OrderBy>
+      <NameColumn dwd:design-time-name="7459c00d-30ab-4914-87c0-5718fa5f6554">
+        <DataType>WChar</DataType>
+        <DataSize>80</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="92e4e237-4f78-4fc4-b752-c921f4a9381d">
+          <TableID>dbo_Dim_Liaison</TableID>
+          <ColumnID>NomCommune</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="f14f2752-d52e-451b-8f82-4cb2facbd1fd">
+          <AttributeID>ID Wilaya</AttributeID>
+          <Name>Wilaya</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
     <Attribute dwd:design-time-name="2e43c7b6-1ac2-4cec-8daa-636fbb966c3e">
       <ID>ID Wilaya</ID>
-      <Name>ID Wilaya</Name>
+      <Name>Wilaya</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="4c7b1ac5-8774-4ed9-8b82-e7d093aa9c0b">
           <DataType>Integer</DataType>
@@ -202,13 +281,26 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <OrderBy>Key</OrderBy>
+      <NameColumn dwd:design-time-name="e34293ca-dcd5-469e-9a1d-f944c253ce46">
+        <DataType>WChar</DataType>
+        <DataSize>50</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="6a65c4ef-093d-406e-928b-8cb1524ffddf">
+          <TableID>dbo_Dim_Liaison</TableID>
+          <ColumnID>NomWilaya</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="dbb4449b-1e71-48a2-a8f8-7e05ffa99e4d">
+          <AttributeID>ID Region</AttributeID>
+          <Name>Region</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
     <Attribute dwd:design-time-name="111e82ec-6fad-48a6-a93c-70b0e8aa0c92">
       <ID>ID Region</ID>
-      <Name>ID Region</Name>
+      <Name>Region</Name>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="58d80531-bcdd-4da5-8900-377b6bbfc89d">
           <DataType>Integer</DataType>
@@ -218,10 +310,50 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <OrderBy>Key</OrderBy>
+      <NameColumn dwd:design-time-name="07f76faf-126e-4ae0-bff3-215ad94dc96a">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="82bddf91-4fa8-44fc-9e53-9ff4a76bdd28">
+          <TableID>dbo_Dim_Liaison</TableID>
+          <ColumnID>NomRegion</ColumnID>
+        </Source>
+      </NameColumn>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
   </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="62a60a8b-c41e-4156-88e0-6c27c2b879fa">
+      <ID>Hiérarchie</ID>
+      <Name>Emplacement</Name>
+      <Levels>
+        <Level dwd:design-time-name="8a24f4a0-f277-494c-bde6-e0a7e695b83e">
+          <ID>Region</ID>
+          <Name>Region</Name>
+          <SourceAttributeID>ID Region</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="a79e7597-5ae0-4fdd-9ced-f88ee265f2ce">
+          <ID>Wilaya</ID>
+          <Name>Wilaya</Name>
+          <SourceAttributeID>ID Wilaya</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="8297d04e-7d63-4715-9c2e-66e7eb96c9db">
+          <ID>Commune</ID>
+          <Name>Commune</Name>
+          <SourceAttributeID>ID Commune</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="8a4899c4-2799-40bb-9596-740b01ff01af">
+          <ID>Site source</ID>
+          <Name>Site source</Name>
+          <SourceAttributeID>Nom Site Source</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="991b0d6b-df30-409e-b83c-25b1bf3351e2">
+          <ID>Liaison</ID>
+          <Name>Liaison</Name>
+          <SourceAttributeID>Liaison Key</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
   <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
 </Dimension>
