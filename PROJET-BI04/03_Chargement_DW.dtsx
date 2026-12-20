@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="03_Chargement_DW"
   DTS:PackageType="5"
-  DTS:VersionBuild="15"
-  DTS:VersionGUID="{510AC653-7643-4E55-87D7-FB590D195685}">
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{4AAC0C32-A143-4070-9971-72306538EEE1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -2985,23 +2985,6 @@ WHERE rn = 1                                                     -- 1 relevé pa
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\journal_dw"
-      DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:Description="Tâche d'exécution de requêtes SQL"
-      DTS:DTSID="{82595220-0BA6-4B1F-B9AE-B9FFBC10AACE}"
-      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="journal_dw"
-      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <SQLTask:SqlTaskData
-          SQLTask:Connection="{6E2997E5-8C55-49C8-91A2-CF1645D92A88}"
-          SQLTask:SqlStatementSource="DECLARE @lot UNIQUEIDENTIFIER = NEWID();&#xA;DECLARE @lus INT  = (SELECT COUNT(*) FROM dbo.ods_ReleveTrafic);&#xA;DECLARE @ch  INT  = (SELECT COUNT(*) FROM WAN_DW.dbo.Fait_Trafic);&#xA;DECLARE @q   INT  = (SELECT COUNT(*) FROM dbo.ods_Quarantaine_Trafic);&#xA;DECLARE @dbl INT  = @lus - (SELECT COUNT(*) FROM (SELECT 1 AS x FROM dbo.ods_ReleveTrafic&#xA;                            GROUP BY InterfaceID, DateHeureReleve) d);&#xA;DECLARE @alt INT  = (SELECT COUNT(*) FROM dbo.ods_ReleveTrafic&#xA;                     WHERE OctetsEntrants = 0 AND DebitEntrant_Mbps &gt; 0);&#xA;&#xA;INSERT INTO dbo.ETL_Log (IDLot, Package, Etape, NbLus, NbCharges, NbCorriges, NbRejetes, NbQuarantaine, Statut, Message, DateLog)&#xA;VALUES (@lot, '03_Chargement_DW', 'Fait_Trafic', @lus, @ch, 0, @dbl, @q,&#xA;        CASE WHEN @lus = @ch + @q + @dbl THEN 'OK' ELSE 'ECART' END,&#xA;        N'Doublons supprimés : ' + CAST(@dbl AS NVARCHAR(10))&#xA;        + N' ; alertes octets nuls conservées : ' + CAST(@alt AS NVARCHAR(10)),&#xA;        SYSDATETIME());&#xA;&#xA;DECLARE @lp INT = (SELECT COUNT(*) FROM dbo.ods_RelevePrestataire);&#xA;DECLARE @cp INT = (SELECT COUNT(*) FROM WAN_DW.dbo.Fait_Prestataire);&#xA;INSERT INTO dbo.ETL_Log (IDLot, Package, Etape, NbLus, NbCharges, NbCorriges, NbRejetes, NbQuarantaine, Statut, Message, DateLog)&#xA;VALUES (@lot, '03_Chargement_DW', 'Fait_Prestataire', @lp, @cp, 0, 0, 0,&#xA;        CASE WHEN @lp = @cp THEN 'OK' ELSE 'ECART' END,&#xA;        N'Données déjà nettoyées par 02_Staging_Nettoyage_CSV', SYSDATETIME());" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
       DTS:refId="Package\Prestatire_rejeter"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
@@ -3015,7 +2998,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{6E2997E5-8C55-49C8-91A2-CF1645D92A88}"
-          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Quarantaine_Trafic;   -- réexécution sans doublon&#xA;&#xA;WITH r AS (&#xA;    SELECT t.ReleveID, t.DateHeureReleve, t.DebitEntrant_Mbps, t.DebitSortant_Mbps,&#xA;           t.OctetsEntrants, t.OctetsSortants, t.TauxErreur_Pct, t.InterfaceID, i.BandePassante,&#xA;           ROW_NUMBER() OVER (PARTITION BY t.InterfaceID, t.DateHeureReleve&#xA;                              ORDER BY t.ReleveID) AS rn&#xA;    FROM dbo.ods_ReleveTrafic t&#xA;    JOIN dbo.ods_InterfaceReseau i ON i.InterfaceID = t.InterfaceID&#xA;)&#xA;INSERT INTO dbo.ods_Quarantaine_Trafic&#xA;      (ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,&#xA;       OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID, Motif)&#xA;SELECT ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,&#xA;       OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID,&#xA;       CASE WHEN DebitEntrant_Mbps &gt; BandePassante OR DebitSortant_Mbps &gt; BandePassante&#xA;                 THEN N'Débit supérieur à la bande passante'&#xA;            WHEN TauxErreur_Pct &gt; 50 THEN N'Taux d''erreur aberrant'&#xA;            ELSE N'Relevé à zéro' END&#xA;FROM r&#xA;WHERE rn = 1&#xA;  AND (DebitEntrant_Mbps &gt; BandePassante OR DebitSortant_Mbps &gt; BandePassante&#xA;       OR TauxErreur_Pct &gt; 50&#xA;       OR (DebitEntrant_Mbps = 0 AND DebitSortant_Mbps = 0));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Rejet_Trafic;   -- réexécution sans doublon&#xA;&#xA;WITH r AS (&#xA;    SELECT t.ReleveID, t.DateHeureReleve, t.DebitEntrant_Mbps, t.DebitSortant_Mbps,&#xA;           t.OctetsEntrants, t.OctetsSortants, t.TauxErreur_Pct, t.InterfaceID, i.BandePassante,&#xA;           ROW_NUMBER() OVER (PARTITION BY t.InterfaceID, t.DateHeureReleve&#xA;                              ORDER BY t.ReleveID) AS rn&#xA;    FROM dbo.ods_ReleveTrafic t&#xA;    JOIN dbo.ods_InterfaceReseau i ON i.InterfaceID = t.InterfaceID&#xA;)&#xA;INSERT INTO dbo.ods_Rejet_Trafic&#xA;      (ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,&#xA;       OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID, Motif)&#xA;SELECT ReleveID, DateHeureReleve, DebitEntrant_Mbps, DebitSortant_Mbps,&#xA;       OctetsEntrants, OctetsSortants, TauxErreur_Pct, InterfaceID,&#xA;       CASE WHEN DebitEntrant_Mbps &gt; BandePassante OR DebitSortant_Mbps &gt; BandePassante&#xA;                 THEN N'Débit supérieur à la bande passante'&#xA;            WHEN TauxErreur_Pct &gt; 50 THEN N'Taux d''erreur aberrant'&#xA;            ELSE N'Relevé à zéro' END&#xA;FROM r&#xA;WHERE rn = 1&#xA;  AND (DebitEntrant_Mbps &gt; BandePassante OR DebitSortant_Mbps &gt; BandePassante&#xA;       OR TauxErreur_Pct &gt; 50&#xA;       OR (DebitEntrant_Mbps = 0 AND DebitSortant_Mbps = 0));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -3085,14 +3068,6 @@ WHERE rn = 1                                                     -- 1 relevé pa
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 5"
       DTS:To="Package\Prestatire_rejeter" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[Contrainte 6]"
-      DTS:CreationName=""
-      DTS:DTSID="{B9B1862D-C366-4D5D-A4D1-AB002D34BB79}"
-      DTS:From="Package\Prestatire_rejeter"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="Contrainte 6"
-      DTS:To="Package\journal_dw" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -3126,6 +3101,10 @@ WHERE rn = 1                                                     -- 1 relevé pa
           Size="128,41.6"
           Id="Package\Fait_Trafic"
           TopLeft="407.142858009557,165.176470443452" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\Prestatire_rejeter"
+          TopLeft="534.285715423068,251.588235073591" />
         <NodeLayout
           Size="124,41.6"
           Id="Package\vider_DW"
@@ -3252,10 +3231,6 @@ WHERE rn = 1                                                     -- 1 relevé pa
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="160,41.6"
-          Id="Package\Prestatire_rejeter"
-          TopLeft="534.285715423068,251.588235073591" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 5]"
           TopLeft="487.000000713127,270.094117428543">
@@ -3270,44 +3245,6 @@ WHERE rn = 1                                                     -- 1 relevé pa
                   Capacity="5">
                   <mssgle:LineSegment
                     End="39.7857147099414,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="130.4,41.6"
-          Id="Package\journal_dw"
-          TopLeft="574.489797141305,358.319327417012" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Contrainte 6]"
-          TopLeft="614.285715423068,293.188235073591">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="25.4040817182371,65.131092343421"
-              Start="0,0"
-              End="25.4040817182371,57.631092343421">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,28.5655461717105" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,28.5655461717105"
-                    Point2="0,32.5655461717105"
-                    Point3="4,32.5655461717105" />
-                  <mssgle:LineSegment
-                    End="21.4040817182371,32.5655461717105" />
-                  <mssgle:CubicBezierSegment
-                    Point1="21.4040817182371,32.5655461717105"
-                    Point2="25.4040817182371,32.5655461717105"
-                    Point3="25.4040817182371,36.5655461717105" />
-                  <mssgle:LineSegment
-                    End="25.4040817182371,57.631092343421" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3804,7 +3741,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -3840,7 +3777,7 @@ WHERE rn = 1                                                     -- 1 relevé pa
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>

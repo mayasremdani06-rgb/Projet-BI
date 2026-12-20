@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="02_Staging_Nettoyage_CSV"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{60B9F7B5-5129-4E0B-8C9D-B0848A13065B}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{83B55643-085A-46A8-9F71-155747E03D00}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -751,7 +751,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{6732FB7E-6578-4971-80AE-523D94297A42}"
-          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Rejet;&#xA;DELETE FROM dbo.ods_Quarantaine_Releves;&#xA;DELETE FROM dbo.ods_RelevePrestataire;&#xA;&#xA;TRUNCATE TABLE dbo.stg_Releves_Prestataire;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE FROM dbo.ods_Rejet;&#xA;DELETE FROM dbo.ods_Rejet_Prestataire;&#xA;DELETE FROM dbo.ods_RelevePrestataire;&#xA;&#xA;TRUNCATE TABLE dbo.stg_Releves_Prestataire;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
